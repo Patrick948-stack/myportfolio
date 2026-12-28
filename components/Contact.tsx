@@ -11,6 +11,7 @@ import {
   FaCheck,
   FaTriangleExclamation,
   FaGlobe,
+  FaGithub,
 } from "react-icons/fa6";
 import type { IconType } from "react-icons";
 import Reveal from "./Reveal";
@@ -26,6 +27,7 @@ const socialIconMap: Record<string, IconType> = {
   twitter: FaSquareXTwitter,
   instagram: FaInstagram,
   linkedin: FaLinkedin,
+  github: FaGithub,
 };
 
 type Status = "idle" | "sending" | "success" | "error";
@@ -44,7 +46,8 @@ export default function Contact({ content }: { content: ContactContent }) {
     const form = e.currentTarget;
     setStatus("sending");
     try {
-      await fetch(SHEET_URL, { method: "POST", body: new FormData(form) });
+      const response = await fetch(SHEET_URL, { method: "POST", body: new FormData(form) });
+      if (!response.ok) throw new Error("The contact form request failed.");
       setStatus("success");
       successSound();
       form.reset();
@@ -65,19 +68,20 @@ export default function Contact({ content }: { content: ContactContent }) {
             </h2>
             <p className="flex items-center gap-4 mt-6 text-[#ababab]">
               <FaPaperPlane className="text-[#ff004f] text-2xl shrink-0" />
-              {content.email}
+              <a className="break-all underline-offset-4 hover:underline" href={`mailto:${content.email}`}>{content.email}</a>
             </p>
             <p className="flex items-center gap-4 mt-4 text-[#ababab]">
               <FaSquarePhone className="text-[#ff004f] text-2xl shrink-0" />
-              {content.phone}
+              <a className="underline-offset-4 hover:underline" href={`tel:${content.phone.replace(/[^+\d]/g, "")}`}>{content.phone}</a>
             </p>
             <div className="flex gap-4 mt-8">
-              {content.social.map(({ href, label }) => {
+              {content.social.filter(({ href }) => href).map(({ href, label }) => {
                 const Icon = socialIconMap[label.toLowerCase()] ?? FaGlobe;
                 return (
                   <Magnetic key={label} strength={0.5}>
                     <a
-                      href={href || undefined}
+                      href={href}
+                      aria-label={label}
                       target="_blank"
                       rel="noopener noreferrer"
                       data-cursor="link"
@@ -98,7 +102,7 @@ export default function Contact({ content }: { content: ContactContent }) {
                 onClick={click}
                 className="inline-block bg-[#ff004f] border border-[#ff004f] px-12 py-3.5 rounded-lg text-white transition-colors duration-500 hover:bg-[#cc003f]"
               >
-                Download CV
+                Download résumé
               </a>
             </Magnetic>
           </Reveal>

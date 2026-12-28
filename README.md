@@ -1,6 +1,8 @@
 # Patrick Mulikuza — Personal Portfolio
 
-My personal corner of the internet. A Next.js 16 site covering what I've been working on with a self-service admin panel so I can update any of it without changing the source code.
+[Visit the portfolio](https://myportfolio-phi-six-16.vercel.app/) · [Mechanical engineering projects](https://myportfolio-phi-six-16.vercel.app/projects/mechanical) · [Software engineering projects](https://myportfolio-phi-six-16.vercel.app/projects/software)
+
+A Next.js site with a self-service editor for projects and writing. In `/admin/portfolio`, assign each project to the mechanical page, the software page, or both. Existing cards without a track appear on the software page.
 
 ## What's inside
 

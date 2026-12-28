@@ -12,9 +12,10 @@ const newsreader = Newsreader({
 });
 
 export const metadata: Metadata = {
-  title: "Patrick Mulikuza — Portfolio",
+  metadataBase: new URL("https://myportfolio-phi-six-16.vercel.app"),
+  title: "Patrick Mulikuza — Mechanical & Software Engineering",
   description:
-    "Software engineer and physics researcher building lab instrumentation, web apps, and data visualizations.",
+    "Mechanical engineering student at Lehigh University. Explore Patrick Mulikuza’s projects in robotics, mechanical design, instrumentation, and software.",
 };
 
 export default function RootLayout({

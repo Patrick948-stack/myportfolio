@@ -1,9 +1,13 @@
+export type ProjectTrack = "mechanical" | "software" | "both";
+
 export interface Project {
   id: string;
   title: string;
   description: string;
   image?: string;
   href: string;
+  demoHref?: string;
+  track?: ProjectTrack;
 }
 
 export interface ResearchPaper {

@@ -89,13 +89,13 @@ export default function Hero({ content }: { content: HeroContent }) {
             </Magnetic>
             <Magnetic className="inline-block">
               <a
-                href="#services"
+                href="#portfolio"
                 data-cursor="link"
                 onMouseEnter={hover}
                 onClick={click}
                 className="inline-flex items-center gap-3 rounded-full border border-[#ff004f] px-8 py-3.5 text-sm font-medium tracking-wide transition-colors duration-300 hover:bg-[#ff004f]"
               >
-                My Services
+                View projects
               </a>
             </Magnetic>
           </div>

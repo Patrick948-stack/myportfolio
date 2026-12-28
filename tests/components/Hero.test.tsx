@@ -82,7 +82,7 @@ describe("Hero", () => {
     const resumeCta = screen.getByRole("link", { name: /View My Resume/i });
     expect(resumeCta).toHaveAttribute("href", "/my-cv.pdf");
 
-    const servicesCta = screen.getByRole("link", { name: /My Services/i });
-    expect(servicesCta).toHaveAttribute("href", "#services");
+    const projectsCta = screen.getByRole("link", { name: /View projects/i });
+    expect(projectsCta).toHaveAttribute("href", "#portfolio");
   });
 });

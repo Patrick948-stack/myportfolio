@@ -27,6 +27,8 @@ const projectSchema = z.object({
   description: z.string(),
   image: z.string().optional(),
   href: z.string(),
+  demoHref: z.string().optional(),
+  track: z.enum(["mechanical", "software", "both"]).optional(),
 });
 const serviceItemSchema = z.object({
   iconKey: z.string(),

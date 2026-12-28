@@ -16,10 +16,8 @@ interface NavLink {
 
 const navLinks: NavLink[] = [
   { label: "Home", href: "#header" },
+  { label: "Projects", href: "#portfolio" },
   { label: "About", href: "#about" },
-  { label: "Services", href: "#services" },
-  { label: "Portfolio", href: "#portfolio" },
-  { label: "Coming Next", href: "#coming-next" },
   { label: "Research", href: "#research" },
   { label: "Blog", href: "/blog", isRoute: true },
   { label: "Contact", href: "#contact" },
@@ -65,7 +63,8 @@ export default function Navbar() {
   function renderLink(link: NavLink, onNavigate?: () => void) {
     const isActive = isHome
       ? activeHref === link.href
-      : link.href === "/blog" && pathname.startsWith("/blog");
+      : (link.href === "/blog" && pathname.startsWith("/blog")) ||
+        (link.href === "#portfolio" && pathname.startsWith("/projects/"));
     const underline = isActive && (
       <motion.span
         layoutId="nav-underline"

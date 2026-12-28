@@ -1,91 +1,53 @@
-"use client";
-import { useState } from "react";
 import Image from "next/image";
 import { FaArrowUpRightFromSquare, FaCode } from "react-icons/fa6";
-import Reveal from "./Reveal";
-import TiltCard from "./TiltCard";
-import Magnetic from "./Magnetic";
-import { useSound } from "./SoundProvider";
 import type { PortfolioContent } from "@/types";
 
+const linkClass = "inline-flex items-center gap-2 rounded-sm text-sm font-medium text-white underline decoration-white/40 underline-offset-4 hover:text-[#ff759f] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ff759f]";
+
 export default function Portfolio({ content }: { content: PortfolioContent }) {
-  const { hover, click } = useSound();
-  const projects = content.items;
-  const [openId, setOpenId] = useState<string | null>(null);
+  if (!content.items.length) {
+    return <p className="text-[#ababab]">No projects in this section yet.</p>;
+  }
 
   return (
-    <section id="portfolio" className="px-[10%] py-12">
-      <Reveal>
-        <h2 className="text-5xl font-semibold text-white sm:text-6xl">
-          My Work
-        </h2>
-      </Reveal>
-      <div className="mt-12 grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-10">
-        {projects.map((project, i) => (
-          <Reveal key={project.id} delay={(i % 3) * 0.1}>
-            <TiltCard
-              maxTilt={8}
-              dataCursor={project.href !== "#" ? "view" : undefined}
-              onMouseEnter={hover}
-              onClick={() =>
-                setOpenId((prev) => (prev === project.id ? null : project.id))
-              }
-              className="group relative overflow-hidden rounded-xl"
-            >
-              {project.image ? (
-                <Image
-                  src={project.image}
-                  alt={project.title}
-                  width={400}
-                  height={300}
-                  className="block aspect-[4/3] w-full rounded-xl object-cover transition-transform duration-500 group-hover:scale-110"
-                />
-              ) : (
-                <div className="flex aspect-[4/3] w-full flex-col items-center justify-center gap-3 rounded-xl bg-gradient-to-br from-[#262626] to-[#141414] px-6 text-center transition-transform duration-500 group-hover:scale-110">
-                  <FaCode className="text-4xl text-[#ff004f]/60" />
-                  <span className="text-sm font-medium text-[#ababab]">
-                    {project.title}
-                  </span>
-                </div>
-              )}
-              <div
-                className={`absolute bottom-0 left-0 flex w-full flex-col items-center justify-center overflow-hidden rounded-xl bg-gradient-to-t from-[#ff004f] to-black/60 px-6 text-center text-sm transition-all duration-500 group-hover:h-full ${
-                  openId === project.id ? "h-full" : "h-0"
-                }`}
-              >
-                <h3 className="mb-3 font-medium leading-snug">{project.title}</h3>
-                <p className="line-clamp-4 text-xs leading-relaxed">{project.description}</p>
-                {project.href !== "#" && (
-                  <Magnetic strength={0.4} className="mt-4">
-                    <a
-                      href={project.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      data-cursor="link"
-                      onClick={click}
-                      className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-white text-lg text-[#ff004f]"
-                    >
-                      <FaArrowUpRightFromSquare />
-                    </a>
-                  </Magnetic>
+    <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+      {content.items.map((project) => (
+        <article key={project.id} className="flex h-full flex-col overflow-hidden rounded-xl border border-white/10 bg-[#141414]">
+          {project.image ? (
+            <Image
+              src={project.image}
+              alt={project.title}
+              width={800}
+              height={450}
+              sizes="(min-width: 1280px) 26vw, (min-width: 640px) 40vw, 80vw"
+              className="aspect-video w-full bg-[#0a0b0d] object-contain"
+            />
+          ) : (
+            <div aria-hidden className="grid aspect-video place-items-center bg-[#1b1518] text-4xl text-[#ff759f]">
+              <FaCode />
+            </div>
+          )}
+          <div className="flex flex-1 flex-col p-5">
+            <h2 className="text-xl font-semibold text-white">{project.title}</h2>
+            <p className="mt-2 text-sm leading-relaxed text-[#ababab]">{project.description}</p>
+            {(project.demoHref || (project.href && project.href !== "#")) && (
+              <div className="mt-auto flex flex-wrap gap-x-5 gap-y-2 pt-5">
+                {project.demoHref && (
+                  <a href={project.demoHref} aria-label={`Open demo for ${project.title}`} className={linkClass}>
+                    Open demo <FaArrowUpRightFromSquare aria-hidden className="text-xs" />
+                  </a>
+                )}
+                {project.href && project.href !== "#" && (
+                  <a href={project.href} aria-label={`View project: ${project.title}`} className={linkClass}>
+                    {project.href.startsWith("https://github.com/") ? "GitHub" : "View project"}
+                    <FaArrowUpRightFromSquare aria-hidden className="text-xs" />
+                  </a>
                 )}
               </div>
-            </TiltCard>
-          </Reveal>
-        ))}
-      </div>
-      <Magnetic className="mx-auto mt-12 w-fit">
-        <a
-          href="https://github.com/Patrick948-stack"
-          target="_blank"
-          rel="noopener noreferrer"
-          data-cursor="link"
-          onClick={click}
-          className="block w-fit rounded-lg border border-[#ff004f] px-12 py-3.5 text-white transition-colors duration-500 hover:bg-[#ff004f]"
-        >
-          See more
-        </a>
-      </Magnetic>
-    </section>
+            )}
+          </div>
+        </article>
+      ))}
+    </div>
   );
 }

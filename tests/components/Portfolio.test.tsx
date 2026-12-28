@@ -19,7 +19,11 @@ const content: PortfolioContent = {
 describe("Portfolio", () => {
   it("renders multiple project cards", () => {
     renderWithProviders(<Portfolio content={content} />);
-    expect(screen.getByText(/My Work/i)).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Test Project" })).toBeInTheDocument();
+    expect(screen.getByText("A test project.")).toBeVisible();
+    expect(screen.getByRole("link", { name: "View project: Test Project" })).toHaveAttribute(
+      "href", "https://github.com/example/test"
+    );
     expect(screen.getAllByRole("img").length).toBeGreaterThanOrEqual(1);
   });
 });

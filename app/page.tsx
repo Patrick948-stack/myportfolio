@@ -1,7 +1,7 @@
 import Hero from "@/components/Hero";
 import About from "@/components/About";
 import Services from "@/components/Services";
-import Portfolio from "@/components/Portfolio";
+import ProjectTracks from "@/components/ProjectTracks";
 import ComingNext from "@/components/ComingNext";
 import DataVizShowcase from "@/components/DataVizShowcase";
 import Research from "@/components/Research";
@@ -11,14 +11,15 @@ import { getSiteContent } from "@/lib/site-content";
 
 // Every section below reads from the live site_content DB — this route
 // can't be statically prerendered at build time (no DATABASE_URL then).
+export const metadata = { alternates: { canonical: "/" } };
+
 export const dynamic = "force-dynamic";
 
 export default async function Home() {
-  const [hero, about, services, portfolio, comingNext, contact] = await Promise.all([
+  const [hero, about, services, comingNext, contact] = await Promise.all([
     getSiteContent("hero"),
     getSiteContent("about"),
     getSiteContent("services"),
-    getSiteContent("portfolio"),
     getSiteContent("comingNext"),
     getSiteContent("contact"),
   ]);
@@ -26,13 +27,13 @@ export default async function Home() {
   return (
     <main>
       <Hero content={hero} />
+      <ProjectTracks />
       <About content={about} />
       <Services content={services} />
-      <Portfolio content={portfolio} />
-      <ComingNext content={comingNext} />
       <DataVizShowcase />
       <Research />
       <LatestPosts />
+      <ComingNext content={comingNext} />
       <Contact content={contact} />
     </main>
   );
