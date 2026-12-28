@@ -40,14 +40,15 @@ export default function About({ content }: { content: AboutContent }) {
   return (
     <section id="about" className="px-[6%] py-16 md:px-[10%] text-[#ababab]">
       <div className="grid gap-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-16">
-        <Reveal className="lg:sticky lg:top-32 lg:self-start">
+        <Reveal className="sm:max-lg:max-w-md lg:sticky lg:top-32 lg:self-start">
           <TiltCard maxTilt={6} className="rounded-2xl">
             <Image
               src={content.photo || "/images/user.png"}
               alt="Patrick Mulikuza"
-              width={800}
-              height={1000}
-              className="aspect-[4/5] w-full rounded-2xl object-cover object-[50%_20%] sm:max-lg:aspect-[16/10]"
+              width={1024}
+              height={1536}
+              sizes="(min-width: 1024px) 32vw, (min-width: 640px) 448px, 90vw"
+              className="h-auto w-full rounded-2xl"
             />
           </TiltCard>
         </Reveal>
