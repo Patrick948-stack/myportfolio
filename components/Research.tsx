@@ -31,11 +31,9 @@ export default function Research({ track }: { track?: PortfolioTrack }) {
 
   return (
     <section id="research" className="px-[6%] py-16 md:px-[10%]">
-      <Reveal>
-        <h2 className="text-4xl sm:text-6xl font-semibold text-white">
-          Research &amp; Writing
-        </h2>
-      </Reveal>
+      <h2 data-smoke="form" className="text-4xl sm:text-6xl font-semibold text-white">
+        Research &amp; Writing
+      </h2>
       <div className="grid grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-8 mt-12">
         {(track ? forTrack(papers, track) : papers).map((paper, i) => {
           const Icon = iconMap[paper.iconKey];

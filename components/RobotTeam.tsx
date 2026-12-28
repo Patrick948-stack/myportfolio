@@ -184,8 +184,8 @@ export default function RobotTeam() {
 
   return (
     <section id="robots" className="px-[6%] py-16 md:px-[10%]">
+      <h2 data-smoke="form" className="text-4xl font-semibold text-white sm:text-6xl">Run a robot team</h2>
       <Reveal>
-        <h2 className="text-4xl font-semibold text-white sm:text-6xl">Run a robot team</h2>
         <p className="mt-4 max-w-2xl leading-relaxed text-[#ababab]">
           Robots that can’t talk end up mapping the same ground twice. Change how far they can communicate and watch the orange cells, which more than one robot had to discover. Press and hold on the map to call the team over.
         </p>

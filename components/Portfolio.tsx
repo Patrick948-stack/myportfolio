@@ -3,7 +3,6 @@ import { useMemo, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { FaArrowUpRightFromSquare, FaCode, FaGithub, FaPlay } from "react-icons/fa6";
-import Reveal from "./Reveal";
 import TiltCard from "./TiltCard";
 import { useSound } from "./SoundProvider";
 import type { PortfolioContent, Project } from "@/types";
@@ -75,9 +74,7 @@ export default function Portfolio({ content }: { content: PortfolioContent }) {
 
   return (
     <section id="portfolio" className="px-[6%] py-16 md:px-[10%]">
-      <Reveal>
-        <h2 className="text-4xl font-semibold text-white sm:text-6xl">My Work</h2>
-      </Reveal>
+      <h2 data-smoke="form" className="text-4xl font-semibold text-white sm:text-6xl">My Work</h2>
 
       {filters.length > 1 && (
         <div role="group" aria-label="Filter projects" className="mt-8 flex flex-wrap gap-2.5">

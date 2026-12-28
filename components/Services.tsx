@@ -33,11 +33,9 @@ export default function Services({ content }: { content: ServicesContent }) {
 
   return (
     <section id="services" className="px-[6%] py-16 md:px-[10%]">
-      <Reveal>
-        <h2 className="text-4xl font-semibold text-white sm:text-6xl">
-          What I Do
-        </h2>
-      </Reveal>
+      <h2 data-smoke="form" className="text-4xl font-semibold text-white sm:text-6xl">
+        What I Do
+      </h2>
       <div className={`mt-10 grid grid-cols-1 gap-6 ${items.length === 3 ? "md:grid-cols-3 md:grid-rows-2" : "md:grid-cols-2"}`}>
         {items.map((service, i) => {
           const Icon = iconMap[service.iconKey] ?? FaCode;

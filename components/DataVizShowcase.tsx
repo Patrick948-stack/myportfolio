@@ -68,10 +68,10 @@ export default function DataVizShowcase() {
 
   return (
     <section id="visualization" className="px-[6%] py-16 md:px-[10%]">
+      <h2 data-smoke="form" className="text-4xl sm:text-6xl font-semibold text-white mb-3">
+        Turn Everest around
+      </h2>
       <Reveal>
-        <h2 className="text-4xl sm:text-6xl font-semibold text-white mb-3">
-          Turn Everest around
-        </h2>
         <p className="text-[#ababab] mb-8 max-w-2xl text-sm leading-relaxed">
           A 3D elevation map I made at Whitman’s Immersive Stories Lab. Drag to
           rotate it and scroll or pinch to zoom.

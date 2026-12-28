@@ -1,7 +1,8 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
-@theme inline {
+/* "static" sends every token to the browser, so scripts can read them too. */
+@theme inline static {
   --color-background: #0a0b0d;
   --color-foreground: #ffffff;
   --color-muted: #ababab;

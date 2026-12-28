@@ -28,6 +28,10 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body className="min-h-full bg-[#0a0b0d] text-white antialiased font-sans">
+        {/* Fade-ins start invisible, so without JavaScript they need showing. */}
+        <noscript>
+          <style>{`[style*="opacity:0"]{opacity:1!important;transform:none!important}`}</style>
+        </noscript>
         <SoundProvider>
           <SiteChrome>{children}</SiteChrome>
         </SoundProvider>

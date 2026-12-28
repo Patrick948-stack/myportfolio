@@ -8,6 +8,7 @@ import Portfolio from "@/components/Portfolio";
 import Research from "@/components/Research";
 import RobotTeam from "@/components/RobotTeam";
 import Services from "@/components/Services";
+import SmokeText from "@/components/SmokeText";
 import StationViewer from "@/components/StationViewer";
 import TrackHero from "@/components/TrackHero";
 import { forTrack, projectTracks, type PortfolioTrack } from "@/data/project-tracks";
@@ -61,6 +62,7 @@ export default async function ProjectTrackPage({ params }: Props) {
       <Research track={track} />
       {track === "software" && <ComingNext content={comingNext} />}
       <Contact content={contact} resumeHref={projectTracks[track].resume} />
+      <SmokeText />
     </main>
   );
 }

@@ -62,50 +62,52 @@ export default function Contact({ content, resumeHref = "/my-cv.pdf" }: { conten
     <section id="contact">
       <div className="px-[6%] md:px-[10%] py-12">
         <div className="flex flex-wrap justify-between gap-12">
-          <Reveal className="flex-[0_0_35%] min-w-[280px]">
-            <h2 className="text-4xl sm:text-6xl font-semibold text-white mb-8">
+          <div className="flex-[0_0_35%] min-w-[280px]">
+            <h2 data-smoke="form" className="text-4xl sm:text-6xl font-semibold text-white mb-8">
               Contact Me
             </h2>
-            <p className="flex items-center gap-4 mt-6 text-[#ababab]">
-              <FaPaperPlane className="text-[#ff004f] text-2xl shrink-0" />
-              <a className="break-all underline-offset-4 hover:underline" href={`mailto:${content.email}`}>{content.email}</a>
-            </p>
-            <p className="flex items-center gap-4 mt-4 text-[#ababab]">
-              <FaSquarePhone className="text-[#ff004f] text-2xl shrink-0" />
-              <a className="underline-offset-4 hover:underline" href={`tel:${content.phone.replace(/[^+\d]/g, "")}`}>{content.phone}</a>
-            </p>
-            <div className="flex gap-4 mt-8">
-              {content.social.filter(({ href }) => href).map(({ href, label }) => {
-                const Icon = socialIconMap[label.toLowerCase()] ?? FaGlobe;
-                return (
-                  <Magnetic key={label} strength={0.5}>
-                    <a
-                      href={href}
-                      aria-label={label}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      data-cursor="link"
-                      onClick={click}
-                      className="text-[#ababab] text-3xl transition-colors duration-300 hover:text-[#ff004f] block"
-                    >
-                      <Icon />
-                    </a>
-                  </Magnetic>
-                );
-              })}
-            </div>
-            <Magnetic className="mt-8 inline-block">
-              <a
-                href={resumeHref}
-                download
-                data-cursor="link"
-                onClick={click}
-                className="inline-block bg-[#ff004f] border border-[#ff004f] px-12 py-3.5 rounded-lg text-white transition-colors duration-500 hover:bg-[#cc003f]"
-              >
-                Download résumé
-              </a>
-            </Magnetic>
-          </Reveal>
+            <Reveal>
+              <p className="flex items-center gap-4 mt-6 text-[#ababab]">
+                <FaPaperPlane className="text-[#ff004f] text-2xl shrink-0" />
+                <a className="break-all underline-offset-4 hover:underline" href={`mailto:${content.email}`}>{content.email}</a>
+              </p>
+              <p className="flex items-center gap-4 mt-4 text-[#ababab]">
+                <FaSquarePhone className="text-[#ff004f] text-2xl shrink-0" />
+                <a className="underline-offset-4 hover:underline" href={`tel:${content.phone.replace(/[^+\d]/g, "")}`}>{content.phone}</a>
+              </p>
+              <div className="flex gap-4 mt-8">
+                {content.social.filter(({ href }) => href).map(({ href, label }) => {
+                  const Icon = socialIconMap[label.toLowerCase()] ?? FaGlobe;
+                  return (
+                    <Magnetic key={label} strength={0.5}>
+                      <a
+                        href={href}
+                        aria-label={label}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-cursor="link"
+                        onClick={click}
+                        className="text-[#ababab] text-3xl transition-colors duration-300 hover:text-[#ff004f] block"
+                      >
+                        <Icon />
+                      </a>
+                    </Magnetic>
+                  );
+                })}
+              </div>
+              <Magnetic className="mt-8 inline-block">
+                <a
+                  href={resumeHref}
+                  download
+                  data-cursor="link"
+                  onClick={click}
+                  className="inline-block bg-[#ff004f] border border-[#ff004f] px-12 py-3.5 rounded-lg text-white transition-colors duration-500 hover:bg-[#cc003f]"
+                >
+                  Download résumé
+                </a>
+              </Magnetic>
+            </Reveal>
+          </div>
 
           <Reveal delay={0.1} className="flex-[0_0_60%] min-w-[280px]">
             <form onSubmit={handleSubmit} className="w-full">

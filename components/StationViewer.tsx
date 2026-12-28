@@ -15,8 +15,8 @@ export default function StationViewer() {
 
   return (
     <section id="try-it" className="px-[6%] py-16 md:px-[10%]">
+      <h2 data-smoke="form" className="text-4xl font-semibold text-white sm:text-6xl">Fold it yourself</h2>
       <Reveal>
-        <h2 className="text-4xl font-semibold text-white sm:text-6xl">Fold it yourself</h2>
         <p className="mt-4 max-w-2xl leading-relaxed text-[#ababab]">
           This is the 3D model of my pull-up and dip station. Turn it around, then fold it down. It’s a design study, so nothing has been built or load-tested.
         </p>
