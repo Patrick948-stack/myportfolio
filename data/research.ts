@@ -3,6 +3,7 @@ import type { ResearchPaper } from "@/types";
 export const papers: ResearchPaper[] = [
   {
     id: "astro-agent",
+    track: "software",
     iconKey: "robot",
     tag: "ML / AI",
     title: "Astro-Agent Research Proposal",
@@ -12,6 +13,7 @@ export const papers: ResearchPaper[] = [
   },
   {
     id: "cell-phone-radiation",
+    track: "mechanical",
     iconKey: "tower-broadcast",
     tag: "Physics",
     title: "Cell Phone Radiation Safety",
@@ -21,6 +23,7 @@ export const papers: ResearchPaper[] = [
   },
   {
     id: "crazy-bounces",
+    track: "mechanical",
     iconKey: "basketball",
     tag: "Physics",
     title: "Investigating Crazy Bounces",
@@ -30,6 +33,7 @@ export const papers: ResearchPaper[] = [
   },
   {
     id: "power-privilege",
+    track: "mechanical",
     iconKey: "scale-balanced",
     tag: "Reflection",
     title: "Power and Privilege Symposium Reflection",
@@ -39,6 +43,7 @@ export const papers: ResearchPaper[] = [
   },
   {
     id: "relativistic-photography",
+    track: "both",
     iconKey: "rocket",
     tag: "Physics / CS",
     title: "Simulating Relativistic Photography with Python",
@@ -48,6 +53,7 @@ export const papers: ResearchPaper[] = [
   },
   {
     id: "diffraction-metrology",
+    track: "mechanical",
     iconKey: "microscope",
     tag: "Physics",
     title: "Testing Reliability of Diffraction Metrology",
@@ -57,6 +63,7 @@ export const papers: ResearchPaper[] = [
   },
   {
     id: "electric-fields",
+    track: "mechanical",
     iconKey: "bolt",
     tag: "Physics",
     title: "Electric Fields and Van der Waals Forces",

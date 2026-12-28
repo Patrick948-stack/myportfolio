@@ -1,8 +1,16 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
+import About from "@/components/About";
+import ComingNext from "@/components/ComingNext";
+import Contact from "@/components/Contact";
+import DataVizShowcase from "@/components/DataVizShowcase";
 import Portfolio from "@/components/Portfolio";
-import { projectTracks, type PortfolioTrack } from "@/data/project-tracks";
+import Research from "@/components/Research";
+import RobotTeam from "@/components/RobotTeam";
+import Services from "@/components/Services";
+import StationViewer from "@/components/StationViewer";
+import TrackHero from "@/components/TrackHero";
+import { forTrack, projectTracks, type PortfolioTrack } from "@/data/project-tracks";
 import { getSiteContent } from "@/lib/site-content";
 
 export const dynamic = "force-dynamic";
@@ -25,29 +33,34 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ProjectTrackPage({ params }: Props) {
   const track = resolveTrack((await params).track);
-  const otherTrack = track === "mechanical" ? "software" : "mechanical";
-  const { title, description } = projectTracks[track];
-  const { items } = await getSiteContent("portfolio");
-  const projects = items.filter((project) => project.track === "both" || (project.track ?? "software") === track);
+  const [about, services, portfolio, comingNext, contact] = await Promise.all([
+    getSiteContent("about"),
+    getSiteContent("services"),
+    getSiteContent("portfolio"),
+    getSiteContent("comingNext"),
+    getSiteContent("contact"),
+  ]);
+  const trackBio = track === "mechanical" ? about.bioMechanical : about.bioSoftware;
 
   return (
-    <main className="min-h-screen px-[10%] pb-20 pt-32 sm:pt-40">
-      <header className="mb-10">
-        <h1 className="text-4xl font-semibold text-white sm:text-6xl">{title}</h1>
-        <p className="mt-4 max-w-xl text-[#ababab]">{description}</p>
-        <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm">
-          <Link className="underline underline-offset-4 hover:text-[#ff759f]" href={`/projects/${otherTrack}`}>
-            {projectTracks[otherTrack].title}
-          </Link>
-          <a
-            className="underline underline-offset-4 hover:text-[#ff759f]"
-            href={track === "mechanical" ? "/my-cv.pdf" : "/software-engineering-resume.pdf"}
-          >
-            Résumé (PDF)
-          </a>
-        </div>
-      </header>
-      <Portfolio content={{ items: projects }} />
+    // The key gives each side fresh tabs and filters when you switch.
+    <main key={track}>
+      <TrackHero track={track} />
+      <About
+        content={{
+          ...about,
+          bio: trackBio?.length ? trackBio : about.bio,
+          skills: forTrack(about.skills, track),
+          experiences: forTrack(about.experiences, track),
+        }}
+      />
+      <Portfolio content={{ items: forTrack(portfolio.items, track, "software") }} />
+      {track === "mechanical" ? <StationViewer /> : <DataVizShowcase />}
+      <RobotTeam />
+      <Services content={{ items: forTrack(services.items, track) }} />
+      <Research track={track} />
+      {track === "software" && <ComingNext content={comingNext} />}
+      <Contact content={contact} resumeHref={projectTracks[track].resume} />
     </main>
   );
 }

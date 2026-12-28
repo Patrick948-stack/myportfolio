@@ -21,6 +21,7 @@ export default function ServicesForm({ content }: { content: ServicesContent }) 
           { name: "stack", label: "Stack / tags", type: "array" },
           { name: "ctaLabel", label: "Button label" },
           { name: "ctaHref", label: "Button link (e.g. #contact or /blog)" },
+          { name: "track", label: "Show on", type: "select", options: ["both", "mechanical", "software"] },
         ]}
       />
 

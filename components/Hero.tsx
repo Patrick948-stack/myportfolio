@@ -1,116 +1,115 @@
 "use client";
-import { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
-import Scene3D from "./Scene3D";
+import Link from "next/link";
+import { useRef, useState } from "react";
+import type { PointerEvent as ReactPointerEvent } from "react";
+import { motion, useMotionTemplate, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
+import { FaArrowRight, FaCode, FaGears } from "react-icons/fa6";
+import { projectTracks, type PortfolioTrack } from "@/data/project-tracks";
 import RobotEye from "./RobotEye";
-import Magnetic from "./Magnetic";
 import Typewriter from "./Typewriter";
 import { useSound } from "./SoundProvider";
 import type { HeroContent } from "@/types";
 
+const trackIcons = { mechanical: FaGears, software: FaCode };
+
 export default function Hero({ content }: { content: HeroContent }) {
-  const sectionRef = useRef<HTMLDivElement>(null);
   const { hover, click } = useSound();
+  const reducedMotion = useReducedMotion();
+  const [active, setActive] = useState<PortfolioTrack | null>(null);
+  const ref = useRef<HTMLElement>(null);
 
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start start", "end start"],
-  });
+  // Pointer position, 0–1 across the screen. Drives the photo and the glow.
+  const px = useMotionValue(0.5);
+  const py = useMotionValue(0.5);
+  const sx = useSpring(px, { stiffness: 60, damping: 20 });
+  const sy = useSpring(py, { stiffness: 60, damping: 20 });
+  const photoX = useTransform(sx, [0, 1], [14, -14]);
+  const photoY = useTransform(sy, [0, 1], [10, -10]);
+  const glowX = useTransform(sx, [0, 1], [0, 100]);
+  const glowY = useTransform(sy, [0, 1], [0, 100]);
+  const glow = useMotionTemplate`radial-gradient(480px circle at ${glowX}% ${glowY}%, rgba(255,0,79,0.16), transparent 70%)`;
 
-  const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "35%"]);
-  const contentY = useTransform(scrollYProgress, [0, 1], ["0%", "60%"]);
-  const contentOpacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
-  const headlineScale = useTransform(scrollYProgress, [0, 1], [1, 1.08]);
+  function handlePointerMove(e: ReactPointerEvent) {
+    if (reducedMotion || e.pointerType !== "mouse" || !ref.current) return;
+    const rect = ref.current.getBoundingClientRect();
+    px.set((e.clientX - rect.left) / rect.width);
+    py.set((e.clientY - rect.top) / rect.height);
+  }
 
   return (
-    <div
+    <section
       id="header"
-      ref={sectionRef}
-      className="relative w-full h-screen overflow-hidden"
+      ref={ref}
+      onPointerMove={handlePointerMove}
+      className="relative flex min-h-svh flex-col justify-end overflow-hidden"
     >
       <motion.div
         aria-hidden
-        style={
-          content.backgroundImage
-            ? { y: bgY, backgroundImage: `url(${content.backgroundImage})` }
-            : { y: bgY }
-        }
-        className={`absolute inset-0 scale-110 bg-cover bg-center ${
-          content.backgroundImage ? "" : "hero-bg"
-        }`}
+        style={{
+          x: photoX,
+          y: photoY,
+          ...(content.backgroundImage ? { backgroundImage: `url(${content.backgroundImage})` } : {}),
+        }}
+        className={`absolute -inset-5 bg-cover max-md:bottom-[34%] max-md:[mask-image:linear-gradient(black_55%,transparent)] ${content.backgroundImage ? "bg-center" : "hero-bg"}`}
       />
-      <div
-        aria-hidden
-        className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-[#0a0b0d]"
-      />
-
-      <div className="pointer-events-none absolute right-[4%] top-[10%] hidden h-[380px] w-[380px] opacity-90 md:block lg:h-[460px] lg:w-[460px]">
-        <Scene3D />
-      </div>
+      <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent via-40% to-[#0a0b0d] to-90%" />
+      <motion.div aria-hidden style={{ background: glow }} className="absolute inset-0" />
 
       <div
         aria-hidden
-        className="pointer-events-none absolute bottom-24 right-4 z-10 h-24 w-24 sm:bottom-24 sm:right-[4%] sm:h-32 sm:w-32 md:h-40 md:w-40 lg:h-[180px] lg:w-[180px]"
+        className="pointer-events-none absolute right-[5%] top-[4.5rem] z-10 h-16 w-16 md:h-20 md:w-20 lg:right-[9%] lg:top-[34%] lg:h-44 lg:w-44"
       >
         <RobotEye />
       </div>
 
-      <motion.div
-        style={{ y: contentY, opacity: contentOpacity }}
-        className="relative z-10 flex h-full flex-col px-[10%]"
-      >
-        <div className="mt-28 max-w-3xl sm:mt-32 md:mt-[18%]">
-          <p className="min-h-[1.5em] text-base font-medium tracking-wide text-[#ff004f] sm:text-lg">
-            <Typewriter words={content.titles} />
-          </p>
-          <motion.h1
-            style={{ scale: headlineScale }}
-            className="mt-6 origin-left text-2xl font-semibold leading-[1.15] sm:text-4xl lg:text-5xl"
-          >
-            {content.headline}
-          </motion.h1>
-          <p className="mt-6 max-w-xl text-sm leading-relaxed text-[#ababab] sm:text-base">
-            {content.subtitle}
-          </p>
+      <div className="relative z-10 px-[6%] pb-24 pt-[46svh] md:px-[10%] md:pt-40">
+        <p className="min-h-[1.5em] text-lg font-medium text-[#ff4d80]">
+          <Typewriter words={content.titles} />
+        </p>
+        <h1 className="mt-2 text-4xl font-semibold leading-none tracking-tight sm:text-6xl lg:text-7xl">{content.headline}</h1>
+        <p className="mt-4 max-w-sm md:mt-5 text-base leading-relaxed text-[#c9c9c9] sm:text-lg">{content.subtitle}</p>
 
-          <div className="mt-10 flex flex-wrap gap-4">
-            <Magnetic className="inline-block">
-              <a
-                href="/my-cv.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
+        <nav aria-label="Choose a side of my work" className="mt-8 grid gap-4 md:mt-12 md:grid-cols-2">
+          {(Object.keys(projectTracks) as PortfolioTrack[]).map((track) => {
+            const Icon = trackIcons[track];
+            const { title, description } = projectTracks[track];
+            return (
+              <Link
+                key={track}
+                href={`/projects/${track}`}
                 data-cursor="link"
-                onMouseEnter={hover}
+                onMouseEnter={() => {
+                  setActive(track);
+                  hover();
+                }}
+                onMouseLeave={() => setActive(null)}
                 onClick={click}
-                className="inline-flex items-center gap-3 rounded-full bg-[#ff004f] px-8 py-3.5 text-sm font-medium tracking-wide text-white transition-colors duration-300 hover:bg-[#cc003f]"
+                className={`group relative isolate flex items-center gap-5 overflow-hidden rounded-2xl border border-white/15 bg-black/50 p-5 backdrop-blur-md transition duration-500 hover:border-[#ff004f] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ff759f] active:scale-[0.98] sm:p-7 ${
+                  active && active !== track ? "md:opacity-50" : ""
+                }`}
               >
-                View My Resume
-              </a>
-            </Magnetic>
-            <Magnetic className="inline-block">
-              <a
-                href="#portfolio"
-                data-cursor="link"
-                onMouseEnter={hover}
-                onClick={click}
-                className="inline-flex items-center gap-3 rounded-full border border-[#ff004f] px-8 py-3.5 text-sm font-medium tracking-wide transition-colors duration-300 hover:bg-[#ff004f]"
-              >
-                View projects
-              </a>
-            </Magnetic>
-          </div>
-        </div>
-      </motion.div>
-
-      <motion.div
-        aria-hidden
-        className="absolute bottom-8 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-2 text-[#ababab]"
-        animate={{ y: [0, 8, 0] }}
-        transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
-      >
-        <span className="text-[10px] uppercase tracking-[0.3em]">Scroll</span>
-        <div className="h-10 w-px bg-gradient-to-b from-[#ababab] to-transparent" />
-      </motion.div>
-    </div>
+                <span
+                  aria-hidden
+                  className="absolute inset-0 -z-10 origin-left scale-x-0 bg-[#d10041] transition-transform duration-500 ease-out group-hover:scale-x-100 group-focus-visible:scale-x-100"
+                />
+                <Icon
+                  aria-hidden
+                  className={`shrink-0 text-3xl text-[#ff4d80] transition duration-500 group-hover:text-white group-focus-visible:text-white sm:text-4xl ${
+                    track === "mechanical" ? "group-hover:rotate-90" : "group-hover:scale-110"
+                  }`}
+                />
+                <span className="flex-1">
+                  <span className="block text-xl font-semibold leading-tight text-white sm:text-2xl">{title}</span>
+                  <span className="mt-1.5 hidden text-sm leading-relaxed text-[#c9c9c9] transition-colors duration-500 group-hover:text-white sm:block">
+                    {description}
+                  </span>
+                </span>
+                <FaArrowRight aria-hidden className="shrink-0 text-lg text-white transition-transform duration-500 group-hover:translate-x-1.5" />
+              </Link>
+            );
+          })}
+        </nav>
+      </div>
+    </section>
   );
 }

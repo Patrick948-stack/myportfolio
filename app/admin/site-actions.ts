@@ -30,6 +30,13 @@ function splitCommaList(value: FormDataEntryValue | null): string[] {
     .filter(Boolean);
 }
 
+function splitParagraphs(value: FormDataEntryValue | null): string[] {
+  return String(value ?? "")
+    .split(/\n\s*\n/)
+    .map((paragraph) => paragraph.trim())
+    .filter(Boolean);
+}
+
 function slugify(title: string): string {
   return title
     .toLowerCase()
@@ -51,10 +58,9 @@ export async function updateHeroAction(formData: FormData): Promise<void> {
 export async function updateAboutAction(formData: FormData): Promise<void> {
   const content: AboutContent = {
     photo: String(formData.get("photo") ?? "") || undefined,
-    bio: String(formData.get("bio") ?? "")
-      .split(/\n\s*\n/)
-      .map((paragraph) => paragraph.trim())
-      .filter(Boolean),
+    bio: splitParagraphs(formData.get("bio")),
+    bioMechanical: splitParagraphs(formData.get("bioMechanical")),
+    bioSoftware: splitParagraphs(formData.get("bioSoftware")),
     skills: parseJsonArray(formData, "skills"),
     experiences: parseJsonArray(formData, "experiences"),
     educations: parseJsonArray(formData, "educations"),

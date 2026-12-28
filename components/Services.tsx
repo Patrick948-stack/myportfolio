@@ -32,13 +32,13 @@ export default function Services({ content }: { content: ServicesContent }) {
   const { items } = content;
 
   return (
-    <section id="services" className="px-[10%] py-8">
+    <section id="services" className="px-[6%] py-16 md:px-[10%]">
       <Reveal>
-        <h2 className="text-5xl font-semibold text-white sm:text-6xl">
-          My Services
+        <h2 className="text-4xl font-semibold text-white sm:text-6xl">
+          What I Do
         </h2>
       </Reveal>
-      <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3 md:grid-rows-2">
+      <div className={`mt-10 grid grid-cols-1 gap-6 ${items.length === 3 ? "md:grid-cols-3 md:grid-rows-2" : "md:grid-cols-2"}`}>
         {items.map((service, i) => {
           const Icon = iconMap[service.iconKey] ?? FaCode;
           // Preserve the original "featured first card" bento layout for the
@@ -52,7 +52,7 @@ export default function Services({ content }: { content: ServicesContent }) {
             <Reveal key={`${service.title}-${i}`} delay={i * 0.1} className={span}>
               <TiltCard
                 maxTilt={6}
-                className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/5 bg-[#262626] p-10 text-sm font-light transition-colors duration-500 hover:border-[#ff004f]/50"
+                className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/5 bg-[#262626] p-7 text-base sm:p-10 transition-colors duration-500 hover:border-[#ff004f]/50"
                 onMouseEnter={hover}
               >
                 <span className="pointer-events-none absolute -right-4 -top-6 text-8xl font-bold text-white/5 transition-colors duration-500 group-hover:text-[#ff004f]/10">
@@ -83,7 +83,7 @@ export default function Services({ content }: { content: ServicesContent }) {
                     href={service.ctaHref}
                     data-cursor="link"
                     onClick={click}
-                    className="relative z-10 mt-5 inline-block w-fit text-xs text-white transition-colors duration-300 hover:text-[#ff004f]"
+                    className="relative z-10 mt-5 inline-block w-fit py-1 text-sm font-medium text-white underline decoration-[#ff004f] decoration-2 underline-offset-4 transition-colors duration-300 hover:text-[#ff759f]"
                   >
                     {service.ctaLabel}
                   </Link>
@@ -92,7 +92,7 @@ export default function Services({ content }: { content: ServicesContent }) {
                     href={service.ctaHref}
                     data-cursor="link"
                     onClick={click}
-                    className="relative z-10 mt-5 inline-block w-fit text-xs text-white transition-colors duration-300 hover:text-[#ff004f]"
+                    className="relative z-10 mt-5 inline-block w-fit py-1 text-sm font-medium text-white underline decoration-[#ff004f] decoration-2 underline-offset-4 transition-colors duration-300 hover:text-[#ff759f]"
                   >
                     {service.ctaLabel}
                   </a>

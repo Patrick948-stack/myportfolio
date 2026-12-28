@@ -45,14 +45,16 @@ body {
 }
 
 .hero-bg {
-  background-image: url("/images/background.png");
+  background-image: url("/images/background.webp");
   background-size: cover;
-  background-position: center;
+  /* Keeps the face to the right of the text as the window narrows. */
+  background-position: 30% 20%;
 }
 
 @media (max-width: 767px) {
   .hero-bg {
-    background-image: url("/images/phone-background.png");
+    background-image: url("/images/phone-background.webp");
+    background-position: 50% 0;
   }
 }
 

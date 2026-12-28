@@ -18,8 +18,8 @@ import Reveal from "./Reveal";
 import TiltCard from "./TiltCard";
 import { useSound } from "./SoundProvider";
 
-type Tab = "skills" | "experience" | "education";
-const tabs: Tab[] = ["skills", "experience", "education"];
+type Tab = "experience" | "skills" | "education";
+const tabs: Tab[] = ["experience", "skills", "education"];
 
 const skillIconMap: Record<string, IconType> = {
   code: FaCode,
@@ -33,27 +33,27 @@ const skillIconMap: Record<string, IconType> = {
 };
 
 export default function About({ content }: { content: AboutContent }) {
-  const [activeTab, setActiveTab] = useState<Tab>("skills");
+  const [activeTab, setActiveTab] = useState<Tab>("experience");
   const { hover, click } = useSound();
   const { skills, experiences, educations } = content;
 
   return (
-    <section id="about" className="py-20 px-[10%] text-[#ababab]">
-      <div className="flex flex-wrap justify-between gap-8">
-        <Reveal className="flex-[0_0_35%] min-w-[280px]">
+    <section id="about" className="px-[6%] py-16 md:px-[10%] text-[#ababab]">
+      <div className="grid gap-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-16">
+        <Reveal className="lg:sticky lg:top-32 lg:self-start">
           <TiltCard maxTilt={6} className="rounded-2xl">
             <Image
               src={content.photo || "/images/user.png"}
               alt="Patrick Mulikuza"
-              width={400}
-              height={500}
-              className="w-full rounded-2xl"
+              width={800}
+              height={1000}
+              className="aspect-[4/5] w-full rounded-2xl object-cover object-[50%_20%] sm:max-lg:aspect-[16/10]"
             />
           </TiltCard>
         </Reveal>
 
-        <Reveal delay={0.1} className="flex-[0_0_60%] min-w-[280px]">
-          <h2 className="text-5xl sm:text-6xl font-semibold text-white mb-6">
+        <Reveal delay={0.1} className="min-w-0">
+          <h2 className="text-4xl sm:text-6xl font-semibold text-white mb-6">
             About Me
           </h2>
 
@@ -72,6 +72,7 @@ export default function About({ content }: { content: AboutContent }) {
                   click();
                 }}
                 onMouseEnter={hover}
+                aria-pressed={activeTab === tab}
                 data-cursor="link"
                 className={`relative text-lg font-medium capitalize pb-2 transition-colors duration-300 ${
                   activeTab === tab ? "text-white" : "text-[#ababab]"
@@ -134,7 +135,7 @@ export default function About({ content }: { content: AboutContent }) {
                   <ul className="space-y-6">
                     {experiences.map((exp, i) => (
                       <li key={i}>
-                        <span className="text-[#b54769] text-sm block">
+                        <span className="text-[#ff759f] text-sm block">
                           {exp.period}
                         </span>
                         <strong className="text-white block mb-1">
@@ -150,7 +151,7 @@ export default function About({ content }: { content: AboutContent }) {
                   <ul className="space-y-4">
                     {educations.map((edu, i) => (
                       <li key={i}>
-                        <span className="text-[#b54769] text-sm block">
+                        <span className="text-[#ff759f] text-sm block">
                           {edu.year}
                         </span>
                         <strong className="text-white">{edu.institution}</strong>,{" "}

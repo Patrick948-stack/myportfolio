@@ -17,12 +17,13 @@ function todos(items) {
 export const seed = {
   hero: {
     titles: [
-      "Mechanical Engineering at Lehigh University",
-      "Robotics and Mechatronics",
-      "Engineering Software"
+      "Mechanical design",
+      "Robotics",
+      "Physics",
+      "Software"
     ],
     headline: "Patrick Mulikuza",
-    subtitle: "I study mechanical engineering at Lehigh University and build across robotics, mechanical design, and software. I’m looking for Summer 2027 engineering internships in robotics, mechatronics, and product design."
+    subtitle: "I study mechanical engineering at Lehigh University and write software. Which side would you like to see?"
   },
 
   about: {
@@ -32,9 +33,20 @@ export const seed = {
       "At Lehigh, I work with Prof. Hsuan-Wei Lee on how communication limits affect teams of robots exploring unknown terrain. I’m also a Design Labs Tech Fellow at Wilbur Powerhouse, where I support electronics, robotics, and fabrication spaces.",
       "I like projects where I can connect a physical design to the software that makes it work. That’s taken me from lab instrumentation for measuring violin-plate vibrations to a simulated self-balancing tablet stand and a camera-guided blimp redesign."
     ],
+    bioMechanical: [
+      "I’m pursuing a B.S. in Mechanical Engineering at Lehigh University. Before that, I spent two years studying physics, computer science, and mathematics at Whitman College.",
+      "I work with Prof. Hsuan-Wei Lee on how communication limits affect teams of robots exploring unknown terrain. I’m also a Design Labs Tech Fellow at Wilbur Powerhouse, where I support the electronics, robotics, and fabrication spaces.",
+      "I learn by designing things I’d want to use: a pull-up station that folds away, a tablet stand that balances itself, and a new frame for a balloon-chasing blimp. I’m looking for Summer 2027 internships in robotics, mechatronics, and product design.",
+    ],
+    bioSoftware: [
+      "I’m minoring in Computer Science at Lehigh University alongside my Mechanical Engineering degree, after two years of computer science, physics, and mathematics at Whitman College.",
+      "At Whitman, I built a desktop app to replace a physics lab’s LabVIEW setup. It controls the camera and signal generator and shows plate vibrations live. At Lehigh, I’m building the simulator and dashboard for research on robot teams with limited communication.",
+      "I also build web apps for students, including Quill for keeping track of applications and Prereq for finding out which skills internships ask for. I’m looking for Summer 2027 engineering internships.",
+    ],
     skills: [
       {
         category: "Mechanical Design & Fabrication",
+        track: "mechanical",
         iconKey: "tools",
         items: [
           "3D CAD",
@@ -68,6 +80,7 @@ export const seed = {
       },
       {
         category: "Web Development",
+        track: "software",
         iconKey: "code",
         items: [
           "TypeScript",
@@ -89,35 +102,54 @@ export const seed = {
     ],
     experiences: [
       {
+        track: "mechanical",
         period: "Oct 2026 – Present",
         role: "Mechanical Engineering Research Intern",
         org: "Lehigh University",
-        description: "Built a grid-based simulator to study how robot team size and communication range affect coverage, duplicated effort, and network connectivity."
+        description: "Studying how communication range affects a team of robots exploring unknown terrain. I built the grid simulation that measures coverage, duplicated effort, and network connectivity.",
       },
       {
+        track: "software",
+        period: "Oct 2026 – Present",
+        role: "Mechanical Engineering Research Intern",
+        org: "Lehigh University",
+        description: "Built a Python simulator, an experiment runner, and a local dashboard for replaying trials and inspecting robot paths, map coverage, and metrics.",
+      },
+      {
+        track: "mechanical",
         period: "Sep 2026 – Present",
         role: "Design Labs Tech Fellow",
         org: "Wilbur Powerhouse, Lehigh University",
-        description: "Support the electronics and robotics studios, makerspace, and additive manufacturing lab, as well as the Integrated Product Development Zone and Materials Store."
+        description: "Support the electronics and robotics studios, makerspace, and additive manufacturing lab, as well as the Integrated Product Development Zone and Materials Store.",
       },
       {
+        track: "mechanical",
         period: "Started May 2026",
         role: "Highberg Physics Research Assistant",
         org: "Hoffman Physics Research Lab, Whitman College",
-        description: "Built a cross-platform Python replacement for a LabVIEW interferometry workflow. Integrated camera acquisition with signal-generator control, automated frequency sweeps, and displayed live vibration images and intensity plots."
+        description: "Worked on laser speckle interferometry for violin and viola plates. I connected the camera and signal generator so the lab can sweep through frequencies and watch the vibration patterns live.",
       },
       {
+        track: "software",
+        period: "Started May 2026",
+        role: "Highberg Physics Research Assistant",
+        org: "Hoffman Physics Research Lab, Whitman College",
+        description: "Built a cross-platform Python app to replace a LabVIEW workflow. It handles camera capture, signal-generator control, frequency sweeps, live vibration images, and intensity plots.",
+      },
+      {
+        track: "software",
         period: "Nov – Dec 2025",
         role: "Student Data Visualizer",
         org: "Whitman College Immersive Stories Lab",
-        description: "Turned climate and elevation datasets into interactive Plotly visualizations. The lab selected the climate visualizations for future use in its immersive display."
+        description: "Turned climate and elevation datasets into interactive Plotly visualizations. The lab selected the climate visualizations for future use in its immersive display.",
       },
       {
+        track: "software",
         period: "Started Sep 2025",
         role: "ACM Board Member",
         org: "Whitman College",
-        description: "Helped design the Whitman Innovation Lab and led workshops on GitHub and portfolio development."
-      }
+        description: "Helped design the Whitman Innovation Lab and led workshops on GitHub and portfolio development.",
+      },
     ],
     educations: [
       {
@@ -146,6 +178,7 @@ export const seed = {
       {
         iconKey: "flask",
         title: "Robotics Research",
+        track: "both",
         description: "I use reproducible simulations to study how robots share information and coordinate when their communication range is limited.",
         stack: [
           "Python",
@@ -158,6 +191,7 @@ export const seed = {
       {
         iconKey: "microchip",
         title: "Mechanical Design & Mechatronics",
+        track: "mechanical",
         description: "I work through the design, sensing, and control of physical systems, from a folding mechanism to a redesigned blimp gondola.",
         stack: [
           "CAD",
@@ -165,12 +199,13 @@ export const seed = {
           "ESP32",
           "C/C++"
         ],
-        ctaLabel: "See hardware projects",
+        ctaLabel: "See the projects",
         ctaHref: "#portfolio"
       },
       {
         iconKey: "code",
         title: "Software & Instrumentation",
+        track: "software",
         description: "I build tools that support real workflows, including software for lab measurements and a planner for students managing applications.",
         stack: [
           "Python",
@@ -189,130 +224,182 @@ export const seed = {
     items: [
       {
         id: "telescoping-pull-up-station",
+        tags: ["Mechanical design"],
         track: "mechanical",
         title: "Folding Pull-Up & Dip Station",
-        description: "Designed a portable, freestanding station with telescoping legs and a folding frame. Explore the mechanism in 3D and review the drawings and preliminary load analysis. Design study.",
+        description: "A freestanding station with telescoping legs that folds down for storage. I took it through four design versions, with a 3D model, 13 drawing sheets, and preliminary load calculations. It’s a design study and hasn’t been built.",
         href: "https://github.com/Patrick948-stack/telescoping-design-pull-up-bar--dips",
         image: "/images/projects/pullup.webp",
-        demoHref: "https://patrick948-stack.github.io/telescoping-design-pull-up-bar--dips/"
+        demoHref: "https://patrick948-stack.github.io/telescoping-design-pull-up-bar--dips/",
       },
       {
         id: "uni-app-tracker",
+        tags: ["Web apps"],
         title: "Quill — Application Planner",
         description: "Open-source planner for college, transfer, and graduate applications. Brings deadlines, recommendations, essays, and decisions into one workspace with optional cross-device sync.",
         href: "https://github.com/Patrick948-stack/Uni-App-Tracker",
         image: "/images/projects/quill.webp",
-        demoHref: "https://quill-applications.vercel.app/"
-      },
-      {
-        id: "smart-ipad-stand",
-        track: "both",
-        title: "Self-Balancing iPad Stand",
-        description: "Designed a motorized stand that adjusts its joints to keep a phone or tablet stable as the viewing angle changes. Tested the controller in physics simulation.",
-        href: "https://github.com/Patrick948-stack/smart-iPad-stand-design",
-        image: "/images/projects/ipad.webp"
-      },
-      {
-        id: "multi-robot-exploration",
-        track: "both",
-        title: "Multi-Robot Exploration",
-        description: "Lehigh research with Prof. Hsuan-Wei Lee. Built a grid simulator and dashboard to examine how communication range affects team coverage, duplicated work, and connectivity.",
-        href: "https://github.com/Patrick948-stack/multi-robot-exploration",
-        image: "/images/projects/multi-robot.webp"
-      },
-      {
-        id: "esp-fly-blimp",
-        track: "both",
-        title: "ESP-FLY Blimp Redesign",
-        description: "Independent work building on Lehigh Swarm Robotics Club’s blimp. Redesigned the gondola and evaluated a change to the camera-guided approach in simulation.",
-        href: "https://github.com/Patrick948-stack/Blimp-Club-Project",
-        image: "/images/projects/blimp.webp"
-      },
-      {
-        id: "espi-vibration",
-        track: "both",
-        title: "ESPI Plate Vibration Analysis",
-        description: "Replaced a LabVIEW workflow with a Python desktop app for studying violin and viola plate vibrations. Integrated camera acquisition, automated frequency sweeps, and live vibration imaging.",
-        href: "https://github.com/Patrick948-stack/espi-plate-vibration",
-        image: "/images/work-espi-vibration.png"
-      },
-      {
-        id: "smart-switch-actuator",
-        track: "both",
-        title: "Smart Switch Actuator",
-        description: "A phone-controlled, two-servo device that physically flips an existing light switch.",
-        href: "https://github.com/Patrick948-stack/Smart-Switch-Actuator"
-      },
-      {
-        id: "tutor-match",
-        title: "Tutor Match — Whitman College",
-        description: "A single-page web app connecting Whitman students with tutors.",
-        href: "https://github.com/Patrick948-stack/tutor-match",
-        image: "/images/work-tutor-match.png"
+        demoHref: "https://quill-applications.vercel.app/",
       },
       {
         id: "duckpath",
-        title: "DuckPath",
-        description: "A career roadmap tool that uses job listings to help students identify skills to learn for their target roles.",
-        href: "https://github.com/Patrick948-stack/DuckPath",
-        image: "/images/work-duckpath.png"
-      },
-      {
-        id: "gpa-visualizer",
-        title: "GPA Visualizer & Certificate Generator",
-        description:
-          "A two-part interactive Python program that helps students understand their semester performance. It generates Matplotlib pie and bar charts showing each course's contribution to the overall GPA, and creates a personalized certificate using Turtle graphics.",
-        image: "/images/work-1.png",
-        href: "https://github.com/Patrick948-stack/GPA-Visualizer-Certificate-Generator-Python-",
-      },
-      {
-        id: "mount-everest",
-        title: "3D Elevation Plot of Mount Everest",
-        description:
-          "An application of Plotly.js that demonstrates JavaScript's incredible ability to make 3D maps. Based on CSV elevation data, I created a fully interactive 3D map of Mount Everest.",
-        image: "/images/work-2.png",
-        href: "https://github.com/Patrick948-stack/3D-Elevation-Plot-Mount-Everest",
-      },
-      {
-        id: "racial-bias-research",
-        title: "Analysing Racial Bias in ML Image Captioning Models",
-        description:
-          "A research study conducted under the supervision of Whitman Professor Sacchintha Pitigala analyzing racial bias in post-GPT image captioning machine learning models.",
-        image: "/images/work-3.png",
+        tags: ["Web apps"],
+        title: "Prereq",
+        description: "See which skills real internship postings ask for, in the employers’ own words, with free ways to learn them. It grew out of DuckPath, a Streamlit app I built with a teammate.",
         href: "#",
+        image: "/images/projects/prereq.webp",
+        demoHref: "https://prereq-sigma.vercel.app/",
       },
       {
-        id: "adrian-portfolio",
-        title: "Adrian Ackerman — Portfolio",
-        description:
-          "A personal portfolio website for Adrian Ackerman, a media professional in video production, photography, and content strategy. Built from a tutorial base and customized with an original animated experience section.",
-        image: "/images/work-adrian-portfolio.png",
-        href: "https://patrick948-stack.github.io/adrian-portfolio/",
+        id: "espi-vibration",
+        tags: ["Physics", "Instrumentation"],
+        track: "both",
+        title: "ESPI Plate Vibration Analysis",
+        description: "A Python desktop app I built for a Whitman physics lab to replace its LabVIEW setup for studying violin and viola plates. It controls the camera and signal generator, runs frequency sweeps, and shows vibration images live.",
+        href: "https://github.com/Patrick948-stack/espi-plate-vibration",
+        image: "/images/work-espi-vibration.png",
+      },
+      {
+        id: "multi-robot-exploration",
+        tags: ["Simulation", "Research"],
+        track: "both",
+        title: "Multi-Robot Exploration",
+        description: "Ongoing Lehigh research with Prof. Hsuan-Wei Lee. I built a grid simulator and dashboard to study how communication range affects a robot team’s coverage, duplicated work, and connectivity.",
+        href: "https://github.com/Patrick948-stack/multi-robot-exploration",
+        image: "/images/projects/multi-robot.webp",
+      },
+      {
+        id: "smart-ipad-stand",
+        tags: ["Mechanical design", "Simulation"],
+        track: "both",
+        title: "Self-Balancing iPad Stand",
+        description: "A motorized stand designed to weigh a phone or tablet, find its balance point, and move three joints to keep it steady. I tested the control program in a physics simulation. It hasn’t been built yet.",
+        href: "https://github.com/Patrick948-stack/smart-iPad-stand-design",
+        image: "/images/projects/ipad.webp",
+      },
+      {
+        id: "esp-fly-blimp",
+        tags: ["Mechanical design", "Simulation"],
+        track: "both",
+        title: "ESP-FLY Blimp Redesign",
+        description: "A personal project building on Lehigh Swarm Robotics Club’s camera-guided blimp. I redesigned the gondola and changed how the blimp approaches a balloon. Both are tested in simulation only, not printed or flown.",
+        href: "https://github.com/Patrick948-stack/Blimp-Club-Project",
+        image: "/images/projects/blimp.webp",
+      },
+      {
+        id: "live-captions",
+        tags: ["Web apps", "AI"],
+        title: "Live Captions",
+        description: "A web app that listens through your microphone and captions what it hears, made for following movies. It runs Whisper in the browser and falls back to the built-in speech recognition where Whisper can’t run.",
+        href: "https://github.com/Patrick948-stack/live-captions",
+        demoHref: "https://patrick948-stack.github.io/live-captions/",
       },
       {
         id: "door-sensor",
+        tags: ["Electronics"],
         track: "both",
         title: "CS Commons Door Sensor",
-        description:
-          "An ESP32-S3 security sensor for a college CS commons room. Averages HC-SR04 ultrasonic readings against a calibrated baseline to catch doorway movement, plays an alert over I2S, and pushes numbered notifications to a paired phone over Bluetooth LE — re-advertising automatically if the connection drops.",
-        image: "/images/work-door-sensor.png",
+        description: "A working ESP32-S3 prototype, built with two teammates, that detects people in a doorway with an ultrasonic sensor and plays a welcome message. I added the Bluetooth phone alerts and wrote the documentation.",
         href: "https://github.com/Patrick948-stack/cs-commons-door-sensor",
+        image: "/images/projects/door-sensor.webp",
       },
       {
-        id: "rose-portfolio",
-        title: "Rosemary Mbao — Personal Portfolio",
-        description:
-          "A portfolio site for Rosemary Mbao, a student journalist and broadcast reporter at Northwestern University. Also my first React project — a learning milestone and a token of appreciation for a close friend.",
-        image: "/images/work-rose-portfolio.png",
-        href: "https://github.com/Patrick948-stack/rose-portfolio",
+        id: "skyler-effect",
+        tags: ["Web apps"],
+        title: "The Skyler Effect",
+        description: "An interactive site about why audiences judge female anti-heroes more harshly than male ones. Visitors take a short test that runs entirely in the browser, then explore the research behind it. Made for a writing class at Lehigh.",
+        href: "#",
+        image: "/images/projects/skyler-effect.webp",
+      },
+      {
+        id: "whitman-ai",
+        tags: ["AI", "Web apps"],
+        title: "Whitman AI",
+        description: "A campus chatbot from Whitman’s 2025 hackathon, where our team took 2nd place. I built the front end with HTML, CSS, and JavaScript and organized the campus information the chatbot used.",
+        href: "#",
+      },
+      {
+        id: "so-what-are-we",
+        tags: ["Web apps"],
+        title: "So… What Are We?",
+        description: "A quiz for college couples deciding whether to make it official. Each person answers privately, and the shared results unlock only when both have finished. Built with Next.js, TypeScript, and Supabase.",
+        href: "https://github.com/Patrick948-stack/so-what-are-we",
+        image: "/images/projects/so-what-are-we.webp",
+      },
+      {
+        id: "whitmhack-site",
+        tags: ["Web apps"],
+        title: "WhitmHack 2026 — Hackathon Website",
+        description: "I built the first version of the site for Whitman College’s student hackathon with React, Vite, and Framer Motion. Classmates in ACM Whitman have since redesigned and maintained it.",
+        href: "https://github.com/ACMWhitman/whitmhack-site",
+        image: "/images/projects/whitmhack.webp",
+        demoHref: "https://whitmhack-site.vercel.app/",
+      },
+      {
+        id: "tutor-match",
+        tags: ["Web apps"],
+        title: "Tutor Match — Whitman College",
+        description: "A front-end prototype for matching Whitman students with tutors by workload, availability, and GPA. Includes student, tutor, and admin views, with data stored in the browser.",
+        href: "https://github.com/Patrick948-stack/tutor-match",
+        image: "/images/work-tutor-match.png",
+      },
+      {
+        id: "smart-switch-actuator",
+        tags: ["Electronics", "Simulation"],
+        track: "both",
+        title: "Smart Switch Actuator",
+        description: "A concept for flipping an existing light switch with two small servos, without touching the wiring. The control logic works in a Wokwi simulation. The bracket, phone control, and hardware are still to come.",
+        href: "https://github.com/Patrick948-stack/Smart-Switch-Actuator",
+        image: "/images/projects/smart-switch.webp",
+        demoHref: "https://wokwi.com/projects/480059801333264385",
+      },
+      {
+        id: "mount-everest",
+        tags: ["Data"],
+        title: "3D Elevation Plot of Mount Everest",
+        description: "An interactive 3D map of Mount Everest, made from CSV elevation data with JavaScript and Plotly.js.",
+        href: "https://github.com/Patrick948-stack/3D-Elevation-Plot-Mount-Everest",
+        image: "/images/work-2.png",
       },
       {
         id: "compass",
+        tags: ["AI"],
         title: "Compass — Your University in Slack",
-        description:
-          "A Slack-native academic support agent built with Node.js, Slack Bolt, the Groq API, and a Supabase/PostgreSQL backend. Routes student questions to the right campus resource through a Block Kit interface, instead of another form nobody fills out.",
-        image: "/images/work-compass-slack.png",
+        description: "An in-progress Slack agent to help students find campus support. The public repository has the design so far, including the architecture, scope, assistant prompt, and sample campus data.",
         href: "https://github.com/Patrick948-stack/compass-slack-agent",
+        image: "/images/work-compass-slack.png",
+      },
+      {
+        id: "racial-bias-research",
+        tags: ["AI", "Research"],
+        title: "Racial Bias in Image Captioning Models",
+        description: "An independent study with Prof. Pitigala at Whitman College. I reviewed research on bias in image captioning models and helped design a study to test for it.",
+        href: "#",
+        image: "/images/work-3.png",
+      },
+      {
+        id: "gpa-visualizer",
+        tags: ["Data"],
+        title: "GPA Visualizer & Certificate Generator",
+        description: "A Python program that charts how each course contributes to a student’s semester GPA with Matplotlib, then draws a GPA certificate with Turtle graphics.",
+        href: "https://github.com/Patrick948-stack/GPA-Visualizer-Certificate-Generator-Python-",
+        image: "/images/work-1.png",
+      },
+      {
+        id: "adrian-portfolio",
+        tags: ["Web apps"],
+        title: "Adrian Ackerman — Portfolio",
+        description: "A portfolio website for Adrian Ackerman, who works in video production, photography, and content strategy. I built it from a tutorial base and added an original animated experience section.",
+        href: "https://patrick948-stack.github.io/adrian-portfolio/",
+        image: "/images/work-adrian-portfolio.png",
+      },
+      {
+        id: "rose-portfolio",
+        tags: ["Web apps"],
+        title: "Rosemary Mbao — Personal Portfolio",
+        description: "A portfolio site for Rosemary Mbao, a student journalist and broadcast reporter at Northwestern University. It was my first React project.",
+        href: "https://github.com/Patrick948-stack/rose-portfolio",
+        image: "/images/work-rose-portfolio.png",
       },
     ],
   },

@@ -8,10 +8,12 @@ export interface Project {
   href: string;
   demoHref?: string;
   track?: ProjectTrack;
+  tags?: string[];
 }
 
 export interface ResearchPaper {
   id: string;
+  track: ProjectTrack;
   iconKey: string;
   tag: string;
   title: string;
@@ -23,6 +25,7 @@ export interface SkillCategory {
   category: string;
   iconKey: string;
   items: string[];
+  track?: ProjectTrack;
 }
 
 export interface Experience {
@@ -30,6 +33,7 @@ export interface Experience {
   role: string;
   org: string;
   description: string;
+  track?: ProjectTrack;
 }
 
 export interface Education {
@@ -111,6 +115,8 @@ export interface HeroContent {
 export interface AboutContent {
   photo?: string;
   bio: string[];
+  bioMechanical?: string[];
+  bioSoftware?: string[];
   skills: SkillCategory[];
   experiences: Experience[];
   educations: Education[];
@@ -124,6 +130,7 @@ export interface ServiceItem {
   stack?: string[];
   ctaLabel: string;
   ctaHref: string;
+  track?: ProjectTrack;
 }
 
 export interface ServicesContent {

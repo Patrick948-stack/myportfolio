@@ -2,14 +2,17 @@
 
 [Visit the portfolio](https://myportfolio-phi-six-16.vercel.app/) · [Mechanical engineering projects](https://myportfolio-phi-six-16.vercel.app/projects/mechanical) · [Software engineering projects](https://myportfolio-phi-six-16.vercel.app/projects/software)
 
-A Next.js site with a self-service editor for projects and writing. In `/admin/portfolio`, assign each project to the mechanical page, the software page, or both. Existing cards without a track appear on the software page.
+The home page is a single screen that leads to two tailored pages: mechanical engineering and physics, and software engineering. Each has its own bio, experience, skills, projects, research, and résumé.
+
+In `/admin`, projects, experiences, skills, and services can each be assigned to the mechanical page, the software page, or both. Projects without a track appear on the software page; anything else without one appears on both. The About form has a separate bio for each page.
 
 ## What's inside
 
 - **Hero, About, Services, Portfolio, Contact** : editable from `/admin`, backed by Postgres. Change a headline, add an Experience entry, upload a new project thumbnail.
+- **Featured writing** : articles published elsewhere, listed on `/blog` from `data/featured-writing.ts`.
 - **Personal Writing** : a rich-text article editor (Tiptap) at `/admin/writing`, plus support for simple link-out cards to articles hosted elsewhere. The section disappears entirely from the site when there are no published articles.
 - **Research & Writing** : academic and personal papers, available to read as PDFs. Kept static and outside the CMS on purpose.
-- **A 3D Everest elevation map, a WebGL hero scene, and generative UI sound** — Plotly, Three.js, and the Web Audio API, all lazy-loaded so they don't cost anything until they're actually on screen.
+- **Things to play with** : a robot-team exploration demo on canvas, a foldable 3D model of the pull-up station, a 3D Everest elevation map (Plotly), a robot eye that follows the pointer (Three.js), and generated UI sounds (Web Audio API).
 
 ## Stack
 
@@ -50,7 +53,7 @@ app/            Routes — the public site, the blog, and the /admin CMS
 components/     UI components; components/admin/ is the CMS-only editor UI
 lib/            Data access, auth/session, and validation — no React in here
 content/blog/   Legacy Markdown blog posts (new writing goes through /admin instead)
-data/           Research & Writing papers — the one section still a static array
+data/           Static content: research papers, featured writing, and the two portfolio tracks
 db/migrations/  Plain, ordered .sql files
 scripts/        One-off Node scripts (migrate, seed, password hashing)
 tests/          Vitest + React Testing Library, mirroring the source layout

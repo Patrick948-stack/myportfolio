@@ -183,9 +183,9 @@ export default function ComingNext({ content }: { content: ComingNextContent }) 
   const duration = naturalWidth / PIXELS_PER_SECOND;
 
   return (
-    <section id="coming-next" className="px-[10%] py-12">
+    <section id="coming-next" className="px-[6%] py-16 md:px-[10%]">
       <Reveal>
-        <h2 className="text-5xl font-semibold text-white sm:text-6xl">Coming Next</h2>
+        <h2 className="text-4xl font-semibold text-white sm:text-6xl">Coming Next</h2>
         <p className="mt-3 max-w-xl text-[#ababab]">
           Projects I&rsquo;m thinking of building next. Tap or hover a card for the full plan.
         </p>

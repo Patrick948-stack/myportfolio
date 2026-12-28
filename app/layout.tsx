@@ -24,7 +24,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${newsreader.variable} h-full scroll-pt-32 sm:scroll-pt-40 md:scroll-pt-48`}
+      className={`${newsreader.variable} h-full scroll-pt-20`}
       suppressHydrationWarning
     >
       <body className="min-h-full bg-[#0a0b0d] text-white antialiased font-sans">

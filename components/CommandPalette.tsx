@@ -5,7 +5,10 @@ import { AnimatePresence, motion } from "framer-motion";
 import {
   FaHouse,
   FaUser,
-  FaScrewdriverWrench,
+  FaGears,
+  FaCode,
+  FaRobot,
+  FaCube,
   FaImages,
   FaChartLine,
   FaFlaskVial,
@@ -20,6 +23,7 @@ import {
   FaVolumeXmark,
 } from "react-icons/fa6";
 import type { IconType } from "react-icons";
+import { projectTracks, type PortfolioTrack } from "@/data/project-tracks";
 import { useSound } from "./SoundProvider";
 
 interface CommandAction {
@@ -59,25 +63,26 @@ export default function CommandPalette() {
   const router = useRouter();
 
   const goToSection = useCallback(
-    (id: string) => {
-      if (window.location.pathname === "/") {
-        document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-      } else {
-        router.push(`/#${id}`);
-      }
+    (id: string, track: PortfolioTrack = "mechanical") => {
+      const section = document.getElementById(id);
+      if (section) section.scrollIntoView({ behavior: "smooth" });
+      else router.push(`/projects/${track}#${id}`);
     },
     [router]
   );
 
   const actions: CommandAction[] = useMemo(
     () => [
-      { id: "home", label: "Go to Home", hint: "Hero section", icon: FaHouse, perform: () => goToSection("header") },
+      { id: "home", label: "Go to Home", hint: "Start page", icon: FaHouse, perform: () => router.push("/") },
+      { id: "mechanical", label: "Go to Mechanical Engineering & Physics", hint: "Designs, robots, and lab work", icon: FaGears, perform: () => router.push("/projects/mechanical") },
+      { id: "software", label: "Go to Software Engineering", hint: "Web apps, tools, and simulators", icon: FaCode, perform: () => router.push("/projects/software") },
       { id: "about", label: "Go to About", hint: "Skills, experience, education", icon: FaUser, perform: () => goToSection("about") },
-      { id: "services", label: "Go to Services", hint: "What I do", icon: FaScrewdriverWrench, perform: () => goToSection("services") },
-      { id: "portfolio", label: "Go to Portfolio", hint: "Project work", icon: FaImages, perform: () => goToSection("portfolio") },
-      { id: "viz", label: "Go to Featured Visualization", hint: "Interactive 3D Everest map", icon: FaChartLine, perform: () => goToSection("visualization") },
+      { id: "portfolio", label: "Go to Projects", hint: "Project work", icon: FaImages, perform: () => goToSection("portfolio") },
+      { id: "robots", label: "Run a robot team", hint: "Interactive communication demo", icon: FaRobot, perform: () => goToSection("robots") },
+      { id: "station", label: "Fold the pull-up station", hint: "Interactive 3D model", icon: FaCube, perform: () => goToSection("try-it", "mechanical") },
+      { id: "viz", label: "Explore Mount Everest", hint: "Interactive 3D elevation map", icon: FaChartLine, perform: () => goToSection("visualization", "software") },
       { id: "research", label: "Go to Research & Writing", hint: "Papers and reflections", icon: FaFlaskVial, perform: () => goToSection("research") },
-      { id: "blog", label: "Go to Blog", hint: "Writing on physics, data viz, and AI", icon: FaBook, perform: () => router.push("/blog") },
+      { id: "blog", label: "Go to Writing and Blog", hint: "Featured stories and posts", icon: FaBook, perform: () => router.push("/blog") },
       { id: "contact", label: "Go to Contact", hint: "Get in touch", icon: FaEnvelope, perform: () => goToSection("contact") },
       {
         id: "sound",
@@ -87,11 +92,18 @@ export default function CommandPalette() {
         perform: toggle,
       },
       {
-        id: "cv",
-        label: "Download CV",
-        hint: "PDF résumé",
+        id: "cv-mechanical",
+        label: "Open mechanical résumé",
+        hint: "PDF",
         icon: FaDownload,
-        perform: () => window.open("/my-cv.pdf", "_blank"),
+        perform: () => window.open(projectTracks.mechanical.resume, "_blank"),
+      },
+      {
+        id: "cv-software",
+        label: "Open software résumé",
+        hint: "PDF",
+        icon: FaDownload,
+        perform: () => window.open(projectTracks.software.resume, "_blank"),
       },
       {
         id: "github",
@@ -110,9 +122,9 @@ export default function CommandPalette() {
       {
         id: "email",
         label: "Email Patrick",
-        hint: "patrickmulikuza948@gmail.com",
+        hint: "pmm430@lehigh.edu",
         icon: FaEnvelope,
-        perform: () => window.open("mailto:patrickmulikuza948@gmail.com"),
+        perform: () => window.open("mailto:pmm430@lehigh.edu"),
       },
     ],
     [enabled, toggle, router, goToSection]

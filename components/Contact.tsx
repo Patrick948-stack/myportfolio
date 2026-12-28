@@ -37,7 +37,7 @@ const fields = [
   { name: "email", type: "email", label: "Your Email" },
 ];
 
-export default function Contact({ content }: { content: ContactContent }) {
+export default function Contact({ content, resumeHref = "/my-cv.pdf" }: { content: ContactContent; resumeHref?: string }) {
   const [status, setStatus] = useState<Status>("idle");
   const { click, success: successSound } = useSound();
 
@@ -60,10 +60,10 @@ export default function Contact({ content }: { content: ContactContent }) {
 
   return (
     <section id="contact">
-      <div className="px-[10%] py-12">
+      <div className="px-[6%] md:px-[10%] py-12">
         <div className="flex flex-wrap justify-between gap-12">
           <Reveal className="flex-[0_0_35%] min-w-[280px]">
-            <h2 className="text-5xl sm:text-6xl font-semibold text-white mb-8">
+            <h2 className="text-4xl sm:text-6xl font-semibold text-white mb-8">
               Contact Me
             </h2>
             <p className="flex items-center gap-4 mt-6 text-[#ababab]">
@@ -96,7 +96,7 @@ export default function Contact({ content }: { content: ContactContent }) {
             </div>
             <Magnetic className="mt-8 inline-block">
               <a
-                href="/my-cv.pdf"
+                href={resumeHref}
                 download
                 data-cursor="link"
                 onClick={click}

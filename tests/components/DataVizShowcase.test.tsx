@@ -35,6 +35,6 @@ describe("DataVizShowcase", () => {
       )
     );
     renderWithProviders(<DataVizShowcase />);
-    expect(screen.getByText(/Featured Visualization/i)).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /Turn Everest around/i })).toBeInTheDocument();
   });
 });

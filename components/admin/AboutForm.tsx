@@ -19,23 +19,31 @@ const SKILL_ICON_OPTIONS = [
   "certificate",
 ];
 
+const BIO_FIELDS = [
+  { name: "bioMechanical", label: "Mechanical & Physics bio" },
+  { name: "bioSoftware", label: "Software bio" },
+  { name: "bio", label: "Fallback bio, used when a page’s own bio is empty" },
+] as const;
+
 export default function AboutForm({ content }: { content: AboutContent }) {
   return (
     <form action={updateAboutAction} className="flex max-w-2xl flex-col gap-8">
       <ImageField name="photo" label="Photo" initialUrl={content.photo} />
 
-      <div>
-        <label htmlFor="bio" className="mb-2 block text-sm text-[#ababab]">
-          Bio (leave a blank line between paragraphs)
-        </label>
-        <textarea
-          id="bio"
-          name="bio"
-          defaultValue={content.bio.join("\n\n")}
-          rows={10}
-          className={inputClass}
-        />
-      </div>
+      {BIO_FIELDS.map(({ name, label }) => (
+        <div key={name}>
+          <label htmlFor={name} className="mb-2 block text-sm text-[#ababab]">
+            {label} (leave a blank line between paragraphs)
+          </label>
+          <textarea
+            id={name}
+            name={name}
+            defaultValue={content[name]?.join("\n\n")}
+            rows={8}
+            className={inputClass}
+          />
+        </div>
+      ))}
 
       <div>
         <h2 className="mb-3 text-sm font-medium uppercase tracking-wider text-[#666]">
@@ -49,6 +57,7 @@ export default function AboutForm({ content }: { content: AboutContent }) {
             { name: "category", label: "Category name" },
             { name: "iconKey", label: "Icon", type: "select", options: SKILL_ICON_OPTIONS },
             { name: "items", label: "Items", type: "array" },
+            { name: "track", label: "Show on", type: "select", options: ["both", "mechanical", "software"] },
           ]}
         />
       </div>
@@ -66,6 +75,7 @@ export default function AboutForm({ content }: { content: AboutContent }) {
             { name: "role", label: "Role" },
             { name: "org", label: "Organization" },
             { name: "description", label: "Description", type: "textarea" },
+            { name: "track", label: "Show on", type: "select", options: ["both", "mechanical", "software"] },
           ]}
         />
       </div>

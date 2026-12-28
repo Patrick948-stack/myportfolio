@@ -1,25 +1,33 @@
 "use client";
 import { useEffect, useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, useMotionValueEvent, useScroll } from "framer-motion";
 import { FaBars, FaXmark } from "react-icons/fa6";
+import { projectTracks } from "@/data/project-tracks";
+import Logo from "./Logo";
 import Magnetic from "./Magnetic";
 import { useSound } from "./SoundProvider";
 
 interface NavLink {
   label: string;
   href: string;
-  isRoute?: boolean;
 }
 
-const navLinks: NavLink[] = [
-  { label: "Home", href: "#header" },
-  { label: "Projects", href: "#portfolio" },
+const writingLink: NavLink = { label: "Writing", href: "/blog" };
+
+// Everywhere outside a project page, the nav just picks a side.
+const siteLinks: NavLink[] = [
+  { label: projectTracks.mechanical.navLabel, href: "/projects/mechanical" },
+  { label: projectTracks.software.navLabel, href: "/projects/software" },
+  writingLink,
+];
+
+const trackLinks: NavLink[] = [
   { label: "About", href: "#about" },
+  { label: "Projects", href: "#portfolio" },
   { label: "Research", href: "#research" },
-  { label: "Blog", href: "/blog", isRoute: true },
+  writingLink,
   { label: "Contact", href: "#contact" },
 ];
 
@@ -29,20 +37,21 @@ const linkClassName =
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [activeHref, setActiveHref] = useState("#header");
+  const [activeHref, setActiveHref] = useState("");
   const { hover, click } = useSound();
   const { scrollY } = useScroll();
   const pathname = usePathname();
-  const isHome = pathname === "/";
+  const isTrack = pathname.startsWith("/projects/");
+  const navLinks = isTrack ? trackLinks : siteLinks;
 
   useMotionValueEvent(scrollY, "change", (latest) => {
     setScrolled(latest > 60);
   });
 
   useEffect(() => {
-    if (!isHome) return;
+    if (!isTrack) return;
 
-    const sections = navLinks
+    const sections = trackLinks
       .filter((link) => link.href.startsWith("#"))
       .map((link) => document.getElementById(link.href.slice(1)))
       .filter((el): el is HTMLElement => Boolean(el));
@@ -58,13 +67,10 @@ export default function Navbar() {
 
     sections.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
-  }, [isHome]);
+  }, [isTrack, pathname]);
 
   function renderLink(link: NavLink, onNavigate?: () => void) {
-    const isActive = isHome
-      ? activeHref === link.href
-      : (link.href === "/blog" && pathname.startsWith("/blog")) ||
-        (link.href === "#portfolio" && pathname.startsWith("/projects/"));
+    const isActive = link.href.startsWith("#") ? activeHref === link.href : pathname.startsWith(link.href);
     const underline = isActive && (
       <motion.span
         layoutId="nav-underline"
@@ -78,11 +84,10 @@ export default function Navbar() {
       onNavigate?.();
     };
 
-    if (link.isRoute || !isHome) {
-      const href = link.isRoute ? link.href : `/${link.href}`;
+    if (!link.href.startsWith("#")) {
       return (
         <Link
-          href={href}
+          href={link.href}
           data-cursor="link"
           onMouseEnter={hover}
           onClick={handleClick}
@@ -110,22 +115,15 @@ export default function Navbar() {
 
   return (
     <motion.nav
-      className={`fixed top-0 left-0 z-50 flex w-full flex-wrap items-center justify-between px-[10%] py-4 transition-colors duration-500 ${
+      className={`fixed top-0 left-0 z-50 flex w-full md:px-[10%] flex-wrap items-center justify-between px-[6%] py-5 transition-colors duration-500 ${
         scrolled
           ? "border-b border-white/5 bg-[#0a0b0d]/80 backdrop-blur-md"
           : "bg-transparent"
       }`}
     >
       <Magnetic strength={0.25}>
-        <Link href="/" data-cursor="link" onClick={click}>
-          <Image
-            src="/images/logo.png"
-            alt="Logo"
-            width={192}
-            height={109}
-            priority
-            className="h-auto w-28 sm:w-36 md:w-[180px]"
-          />
+        <Link href="/" aria-label="Patrick Mulikuza, home" data-cursor="link" onClick={click}>
+          <Logo />
         </Link>
       </Magnetic>
 
@@ -156,8 +154,8 @@ export default function Navbar() {
       )}
 
       <ul
-        className={`fixed top-0 right-0 z-40 flex h-full w-48 flex-col gap-6 bg-[#ff004f] px-6 pt-16 transition-transform duration-500 ${
-          open ? "translate-x-0" : "translate-x-full"
+        className={`fixed top-0 right-0 z-40 flex h-dvh w-60 flex-col gap-6 bg-[#d10041] px-6 pt-16 transition-[transform,visibility] duration-500 md:hidden ${
+          open ? "translate-x-0" : "invisible translate-x-full"
         }`}
       >
         <button

@@ -1,10 +1,10 @@
 import { describe, expect, it, vi } from "vitest";
-import { screen } from "@testing-library/react";
+import { screen, within } from "@testing-library/react";
 import { renderWithProviders } from "../test-utils";
 
-// Scene3D dynamically imports "three" and drives real WebGL calls, which
+// RobotEye dynamically imports "three" and drives real WebGL calls, which
 // jsdom cannot provide (canvas.getContext("webgl") returns null there).
-// Stub just enough of the API surface for Scene3D's effect to run without
+// Stub just enough of the API surface for RobotEye's effect to run without
 // throwing — this is a rendering integration the drills/manual QA cover,
 // not something worth reproducing a real WebGL context for in a unit test.
 vi.mock("three", () => {
@@ -73,16 +73,17 @@ const content: HeroContent = {
 };
 
 describe("Hero", () => {
-  it("renders the headline and both call-to-action links", () => {
+  it("renders the headline and a link to each side of the portfolio", () => {
     renderWithProviders(<Hero content={content} />);
     expect(
       screen.getByText(/exploring the boundaries of his creativity/i)
     ).toBeInTheDocument();
 
-    const resumeCta = screen.getByRole("link", { name: /View My Resume/i });
-    expect(resumeCta).toHaveAttribute("href", "/my-cv.pdf");
-
-    const projectsCta = screen.getByRole("link", { name: /View projects/i });
-    expect(projectsCta).toHaveAttribute("href", "#portfolio");
+    const nav = screen.getByRole("navigation", { name: /choose a side/i });
+    const links = within(nav).getAllByRole("link");
+    expect(links.map((link) => link.getAttribute("href"))).toEqual([
+      "/projects/mechanical",
+      "/projects/software",
+    ]);
   });
 });

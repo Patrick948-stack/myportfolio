@@ -11,6 +11,7 @@ import {
 } from "react-icons/fa6";
 import type { IconType } from "react-icons";
 import { papers } from "@/data/research";
+import { forTrack, type PortfolioTrack } from "@/data/project-tracks";
 import Reveal from "./Reveal";
 import TiltCard from "./TiltCard";
 import { useSound } from "./SoundProvider";
@@ -25,18 +26,18 @@ const iconMap: Record<string, IconType> = {
   bolt: FaBolt,
 };
 
-export default function Research() {
+export default function Research({ track }: { track?: PortfolioTrack }) {
   const { hover, click } = useSound();
 
   return (
-    <section id="research" className="px-[10%] py-20">
+    <section id="research" className="px-[6%] py-16 md:px-[10%]">
       <Reveal>
-        <h2 className="text-5xl sm:text-6xl font-semibold text-white">
+        <h2 className="text-4xl sm:text-6xl font-semibold text-white">
           Research &amp; Writing
         </h2>
       </Reveal>
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-8 mt-12">
-        {papers.map((paper, i) => {
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-8 mt-12">
+        {(track ? forTrack(papers, track) : papers).map((paper, i) => {
           const Icon = iconMap[paper.iconKey];
           return (
             <Reveal key={paper.id} delay={(i % 3) * 0.08}>

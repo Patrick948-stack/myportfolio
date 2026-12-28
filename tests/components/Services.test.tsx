@@ -33,7 +33,7 @@ const content: ServicesContent = {
 describe("Services", () => {
   it("renders the services heading and all three service titles", () => {
     renderWithProviders(<Services content={content} />);
-    expect(screen.getByText(/My Services/i)).toBeInTheDocument();
+    expect(screen.getByText(/What I Do/i)).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: /^Research$/i })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: /App Development/i })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: /Embedded Systems/i })).toBeInTheDocument();

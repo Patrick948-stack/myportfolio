@@ -4,16 +4,19 @@ import { query } from "@/lib/db";
 import { verifySession } from "@/lib/session";
 import type { SiteContentMap, SiteContentKey } from "@/types";
 
+const trackSchema = z.enum(["mechanical", "software", "both"]).optional();
 const skillCategorySchema = z.object({
   category: z.string(),
   iconKey: z.string(),
   items: z.array(z.string()),
+  track: trackSchema,
 });
 const experienceSchema = z.object({
   period: z.string(),
   role: z.string(),
   org: z.string(),
   description: z.string(),
+  track: trackSchema,
 });
 const educationSchema = z.object({
   year: z.string(),
@@ -28,7 +31,8 @@ const projectSchema = z.object({
   image: z.string().optional(),
   href: z.string(),
   demoHref: z.string().optional(),
-  track: z.enum(["mechanical", "software", "both"]).optional(),
+  track: trackSchema,
+  tags: z.array(z.string()).optional(),
 });
 const serviceItemSchema = z.object({
   iconKey: z.string(),
@@ -38,6 +42,7 @@ const serviceItemSchema = z.object({
   stack: z.array(z.string()).optional(),
   ctaLabel: z.string(),
   ctaHref: z.string(),
+  track: trackSchema,
 });
 const socialLinkSchema = z.object({ label: z.string(), href: z.string() });
 const comingNextTodoSchema = z.object({
@@ -65,6 +70,8 @@ const schemas: { [K in SiteContentKey]: z.ZodType<SiteContentMap[K]> } = {
   about: z.object({
     photo: z.string().optional(),
     bio: z.array(z.string()),
+    bioMechanical: z.array(z.string()).optional(),
+    bioSoftware: z.array(z.string()).optional(),
     skills: z.array(skillCategorySchema),
     experiences: z.array(experienceSchema),
     educations: z.array(educationSchema),

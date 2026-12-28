@@ -67,15 +67,14 @@ export default function DataVizShowcase() {
   }, []);
 
   return (
-    <section id="visualization" className="px-[10%] py-16">
+    <section id="visualization" className="px-[6%] py-16 md:px-[10%]">
       <Reveal>
-        <h2 className="text-5xl sm:text-6xl font-semibold text-white mb-3">
-          Featured Visualization
+        <h2 className="text-4xl sm:text-6xl font-semibold text-white mb-3">
+          Turn Everest around
         </h2>
         <p className="text-[#ababab] mb-8 max-w-2xl text-sm leading-relaxed">
-          Interactive 3D elevation map of Mount Everest — built from real survey
-          data during my work at the Whitman College Immersive Stories Lab. Drag
-          to rotate, scroll to zoom.
+          A 3D elevation map I made at Whitman’s Immersive Stories Lab. Drag to
+          rotate it and scroll or pinch to zoom.
         </p>
       </Reveal>
       <Reveal delay={0.1}>

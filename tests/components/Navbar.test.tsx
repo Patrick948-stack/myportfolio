@@ -6,8 +6,9 @@ import Navbar from "@/components/Navbar";
 describe("Navbar", () => {
   it("renders navigation links", () => {
     renderWithProviders(<Navbar />);
-    expect(screen.getAllByText(/Home/i).length).toBeGreaterThanOrEqual(1);
-    expect(screen.getAllByText(/Blog/i).length).toBeGreaterThanOrEqual(1);
-    expect(screen.getAllByText(/Contact/i).length).toBeGreaterThanOrEqual(1);
+    const hrefs = screen.getAllByRole("link").map((link) => link.getAttribute("href"));
+    expect(hrefs).toEqual(
+      expect.arrayContaining(["/projects/mechanical", "/projects/software", "/blog"])
+    );
   });
 });

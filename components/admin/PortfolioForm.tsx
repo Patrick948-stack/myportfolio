@@ -18,6 +18,7 @@ export default function PortfolioForm({ content }: { content: PortfolioContent }
           { name: "image", label: "Thumbnail image", type: "image" },
           { name: "href", label: "Link (GitHub, live site, or # if none)" },
           { name: "demoHref", label: "Demo link (optional)", type: "url" },
+          { name: "tags", label: "Filter tags", type: "array" },
         ]}
       />
 

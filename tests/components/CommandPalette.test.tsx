@@ -20,6 +20,6 @@ describe("CommandPalette", () => {
     expect(input).toBeInTheDocument();
 
     fireEvent.change(input, { target: { value: "blog" } });
-    expect(screen.getByText(/Go to Blog/i)).toBeInTheDocument();
+    expect(screen.getByText(/Go to Writing/i)).toBeInTheDocument();
   });
 });
