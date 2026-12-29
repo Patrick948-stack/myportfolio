@@ -158,7 +158,9 @@ export default function RobotTeam() {
     }
 
     draw();
-    const observer = new IntersectionObserver(([entry]) => {
+    const observer = new IntersectionObserver((updates) => {
+      // A fast jump can deliver several updates at once. Only the last one is current.
+      const entry = updates[updates.length - 1];
       if (entry.isIntersecting === visible) return;
       visible = entry.isIntersecting;
       if (visible) frame = requestAnimationFrame(loop);

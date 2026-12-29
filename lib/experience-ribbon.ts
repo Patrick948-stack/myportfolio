@@ -373,13 +373,14 @@ export function startDots(host: HTMLElement, list: HTMLElement, { still, wide }:
   const resizer = new ResizeObserver(measure);
   resizer.observe(host);
   tracks.forEach(({ panel }) => resizer.observe(panel));
-  const watcher = new IntersectionObserver(([entry]) => {
-    onScreen = entry.isIntersecting;
+  // A fast jump can deliver several updates at once. Only the last one is current.
+  const watcher = new IntersectionObserver((updates) => {
+    onScreen = updates[updates.length - 1].isIntersecting;
     schedule();
   });
   watcher.observe(host);
-  const listWatcher = new IntersectionObserver(([entry]) => {
-    listOnScreen = entry.isIntersecting;
+  const listWatcher = new IntersectionObserver((updates) => {
+    listOnScreen = updates[updates.length - 1].isIntersecting;
   }, { rootMargin: "0px 0px -15% 0px" });
   listWatcher.observe(list);
   if (EXPERIENCE.field.pointer.on && wide && !still) {

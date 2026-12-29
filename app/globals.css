@@ -133,3 +133,14 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+/* The stage behind the orbiting projects: near-black with a faint dot grid that
+   fades out before the edges, so it blends into the page. */
+.orbit-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgb(255 255 255 / 0.11) 1px, transparent 1.2px);
+  background-size: 26px 26px;
+  mask-image: radial-gradient(closest-side, black 35%, transparent);
+}

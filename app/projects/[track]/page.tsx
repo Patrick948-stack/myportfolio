@@ -6,6 +6,7 @@ import ComingNext from "@/components/ComingNext";
 import Contact from "@/components/Contact";
 import DataVizShowcase from "@/components/DataVizShowcase";
 import Portfolio from "@/components/Portfolio";
+import ProjectOrbit from "@/components/ProjectOrbit";
 import Research from "@/components/Research";
 import RobotTeam from "@/components/RobotTeam";
 import Services from "@/components/Services";
@@ -50,13 +51,23 @@ export default async function ProjectTrackPage({ params }: Props) {
     experiences: forTrack(about.experiences, track),
   };
 
+  const projects = forTrack(portfolio.items, track, "software");
+
   return (
     // The key gives each side fresh tabs and filters when you switch.
     <main key={track}>
       <TrackHero track={track} />
       <About content={trackAbout} />
       <Experience content={trackAbout} />
-      <Portfolio content={{ items: forTrack(portfolio.items, track, "software") }} />
+      <ProjectOrbit
+        // Only projects with a screenshot; the rest are still in the list below.
+        projects={projects
+          .filter((project) => project.image)
+          .map(({ id, title, href, demoHref, image }) => ({ id, title, href: demoHref || href, image, alt: title }))}
+        portraitSrc="/images/portrait.webp"
+        depthSrc="/images/portrait-depth.webp"
+      />
+      <Portfolio content={{ items: projects }} />
       {track === "mechanical" ? <StationViewer /> : <DataVizShowcase />}
       <RobotTeam />
       <Services content={{ items: forTrack(services.items, track) }} />
