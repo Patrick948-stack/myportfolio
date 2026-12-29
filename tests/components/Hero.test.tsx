@@ -76,7 +76,7 @@ describe("Hero", () => {
   it("renders the headline and a link to each side of the portfolio", () => {
     renderWithProviders(<Hero content={content} />);
     expect(
-      screen.getByText(/exploring the boundaries of his creativity/i)
+      screen.getByRole("heading", { name: /exploring the boundaries of his creativity/i })
     ).toBeInTheDocument();
 
     const nav = screen.getByRole("navigation", { name: /choose a side/i });

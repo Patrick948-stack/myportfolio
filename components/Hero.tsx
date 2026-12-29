@@ -5,6 +5,7 @@ import type { PointerEvent as ReactPointerEvent } from "react";
 import { motion, useMotionTemplate, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
 import { FaArrowRight, FaCode, FaGears } from "react-icons/fa6";
 import { projectTracks, type PortfolioTrack } from "@/data/project-tracks";
+import Intro from "./Intro";
 import RobotEye from "./RobotEye";
 import Typewriter from "./Typewriter";
 import { useSound } from "./SoundProvider";
@@ -17,6 +18,9 @@ export default function Hero({ content }: { content: HeroContent }) {
   const reducedMotion = useReducedMotion();
   const [active, setActive] = useState<PortfolioTrack | null>(null);
   const ref = useRef<HTMLElement>(null);
+  const photo = useRef<HTMLDivElement>(null);
+  const tagline = useRef<HTMLParagraphElement>(null);
+  const headline = useRef<HTMLHeadingElement>(null);
 
   // Pointer position, 0–1 across the screen. Drives the photo and the glow.
   const px = useMotionValue(0.5);
@@ -31,6 +35,8 @@ export default function Hero({ content }: { content: HeroContent }) {
 
   function handlePointerMove(e: ReactPointerEvent) {
     if (reducedMotion || e.pointerType !== "mouse" || !ref.current) return;
+    // The photo starts following the mouse once the intro is over.
+    if (document.documentElement.dataset.intro) return;
     const rect = ref.current.getBoundingClientRect();
     px.set((e.clientX - rect.left) / rect.width);
     py.set((e.clientY - rect.top) / rect.height);
@@ -44,32 +50,34 @@ export default function Hero({ content }: { content: HeroContent }) {
       className="relative flex min-h-svh flex-col justify-end overflow-hidden"
     >
       <motion.div
+        ref={photo}
         aria-hidden
         style={{
           x: photoX,
           y: photoY,
           ...(content.backgroundImage ? { backgroundImage: `url(${content.backgroundImage})` } : {}),
         }}
-        className={`absolute -inset-5 bg-cover max-md:bottom-[34%] max-md:[mask-image:linear-gradient(black_55%,transparent)] ${content.backgroundImage ? "bg-center" : "hero-bg"}`}
+        className={`intro-stage absolute -inset-5 bg-cover max-md:bottom-[34%] max-md:[mask-image:linear-gradient(black_55%,transparent)] ${content.backgroundImage ? "bg-center" : "hero-bg"}`}
       />
-      <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent via-40% to-[#0a0b0d] to-90%" />
-      <motion.div aria-hidden style={{ background: glow }} className="absolute inset-0" />
+      <div aria-hidden className="intro-stage absolute inset-0 bg-gradient-to-b from-black/30 via-transparent via-40% to-[#0a0b0d] to-90%" />
+      <motion.div aria-hidden style={{ background: glow }} className="intro-late absolute inset-0" />
+      <Intro name={content.headline} photo={photo} tagline={tagline} headline={headline} />
 
       <div
         aria-hidden
-        className="pointer-events-none absolute right-[5%] top-[4.5rem] z-10 h-16 w-16 md:h-20 md:w-20 lg:right-[9%] lg:top-[34%] lg:h-44 lg:w-44"
+        className="intro-late pointer-events-none absolute right-[5%] top-[4.5rem] z-10 h-16 w-16 md:h-20 md:w-20 lg:right-[9%] lg:top-[34%] lg:h-44 lg:w-44"
       >
         <RobotEye />
       </div>
 
       <div className="relative z-10 px-[6%] pb-24 pt-[46svh] md:px-[10%] md:pt-40">
-        <p className="min-h-[1.5em] text-lg font-medium text-[#ff4d80]">
+        <p className="intro-late min-h-[1.5em] text-lg font-medium text-[#ff4d80]">
           <Typewriter words={content.titles} />
         </p>
-        <h1 className="mt-2 text-4xl font-semibold leading-none tracking-tight sm:text-6xl lg:text-7xl">{content.headline}</h1>
-        <p className="mt-4 max-w-sm md:mt-5 text-base leading-relaxed text-[#c9c9c9] sm:text-lg">{content.subtitle}</p>
+        <h1 ref={headline} className="mt-2 text-4xl font-semibold leading-none tracking-tight sm:text-6xl lg:text-7xl">{content.headline}</h1>
+        <p ref={tagline} className="intro-tagline mt-4 max-w-sm md:mt-5 text-base leading-relaxed text-[#c9c9c9] sm:text-lg">{content.subtitle}</p>
 
-        <nav aria-label="Choose a side of my work" className="mt-8 grid gap-4 md:mt-12 md:grid-cols-2">
+        <nav aria-label="Choose a side of my work" className="intro-last mt-8 grid gap-4 md:mt-12 md:grid-cols-2">
           {(Object.keys(projectTracks) as PortfolioTrack[]).map((track) => {
             const Icon = trackIcons[track];
             const { title, description } = projectTracks[track];

@@ -98,6 +98,93 @@ body {
   }
 }
 
+/* Loading intro. The script in layout.tsx sets data-intro before first paint, so
+   without JavaScript the intro never shows. Until its turn, everything else on
+   the page stays in the HTML but is invisible and can't take focus. */
+.intro {
+  display: none;
+}
+html:is([data-intro], [data-intro-leaving]) .intro {
+  display: block;
+}
+html[data-intro] body {
+  visibility: hidden;
+}
+html[data-intro] :is(.intro, .intro-stage, .intro-tagline) {
+  visibility: visible;
+}
+html[data-intro] .intro-tagline {
+  opacity: 0;
+}
+html[data-intro]:not([data-intro-step="rest"]) * {
+  cursor: auto;
+}
+/* The entrances only say where things start, so they end exactly as normal. */
+html[data-intro-step] .intro-nav {
+  visibility: visible;
+  animation: intro-fade 0.6s ease-out backwards;
+}
+html[data-intro-step="rest"] body {
+  visibility: visible;
+}
+html[data-intro-step="rest"] :is(.intro-late, body > button) {
+  animation: intro-fade 0.6s ease-out backwards;
+}
+html[data-intro-step="rest"] .intro-last {
+  animation: intro-rise 0.5s 0.35s ease-out backwards;
+}
+.intro-letter {
+  position: absolute;
+  white-space: pre;
+  animation: intro-letter var(--duration) var(--delay) cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+/* Skipped: the page is already there, and the intro fades off the top of it. */
+html[data-intro-leaving] :is(.intro, [data-intro-symbols]) {
+  pointer-events: none;
+  animation: intro-leave var(--intro-skip, 0.25s) ease-out forwards;
+}
+/* If the page's scripts never take over, show the page anyway. */
+html[data-intro="play"] :is(body, .intro-tagline) {
+  animation: intro-give-up 0s 7s forwards;
+}
+html[data-intro="play"] .intro {
+  animation: intro-remove 0s 7s forwards;
+}
+@keyframes intro-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes intro-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+@keyframes intro-letter {
+  from {
+    opacity: 0;
+    transform: translateY(0.45em);
+    filter: blur(10px);
+  }
+}
+@keyframes intro-leave {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes intro-give-up {
+  to {
+    visibility: visible;
+    opacity: 1;
+  }
+}
+@keyframes intro-remove {
+  to {
+    visibility: hidden;
+  }
+}
+
 @keyframes coming-next-scroll {
   from {
     transform: translateX(0);

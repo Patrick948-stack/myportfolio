@@ -116,7 +116,7 @@ export default function Navbar() {
 
   return (
     <motion.nav
-      className={`fixed top-0 left-0 z-50 flex w-full md:px-[10%] flex-wrap items-center justify-between px-[6%] py-5 transition-colors duration-500 ${
+      className={`intro-nav fixed top-0 left-0 z-50 flex w-full md:px-[10%] flex-wrap items-center justify-between px-[6%] py-5 transition-colors duration-500 ${
         scrolled
           ? "border-b border-white/5 bg-[#0a0b0d]/80 backdrop-blur-md"
           : "bg-transparent"
