@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import type { PointerEvent as ReactPointerEvent } from "react";
+import { useLanguage } from "./LanguageProvider";
 import Reveal from "./Reveal";
 
 const COLS = 48;
@@ -26,6 +27,7 @@ function newTeam(count: number): Robot[] {
 // A toy version of the question behind the research, not the lab simulator:
 // robots only learn what a teammate has mapped while they are in range.
 export default function RobotTeam() {
+  const t = useLanguage().t.robots;
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [range, setRange] = useState(9);
   const [count, setCount] = useState(4);
@@ -185,11 +187,11 @@ export default function RobotTeam() {
   };
 
   return (
-    <section id="robots" className="px-[6%] py-16 md:px-[10%]">
-      <h2 data-smoke="form" className="text-4xl font-semibold text-white sm:text-6xl">Run a robot team</h2>
+    <section id="robots" className="mt-10 scroll-mt-8 border-t border-white/10 pt-8">
+      <h2 className="text-2xl font-semibold text-white">{t.title}</h2>
       <Reveal>
         <p className="mt-4 max-w-2xl leading-relaxed text-[#ababab]">
-          Robots that can’t talk end up mapping the same ground twice. Change how far they can communicate and watch the orange cells, which more than one robot had to discover. Press and hold on the map to call the team over.
+          {t.intro}
         </p>
       </Reveal>
       <Reveal delay={0.1} className="mt-8">
@@ -199,7 +201,7 @@ export default function RobotTeam() {
             width={1152}
             height={576}
             role="img"
-            aria-label={`Map with ${count} robots exploring`}
+            aria-label={t.map(count)}
             onPointerDown={steer}
             onPointerMove={(e) => e.buttons > 0 && steer(e)}
             onPointerUp={release}
@@ -209,21 +211,21 @@ export default function RobotTeam() {
           />
           <div className="grid items-center gap-5 border-t border-white/10 p-5 sm:grid-cols-[1fr_1fr_auto] sm:gap-8 sm:p-6">
             <label className="text-sm text-[#c9c9c9]">
-              <span className="flex justify-between">Communication range <span className="tabular-nums text-white">{range} cells</span></span>
+              <span className="flex justify-between">{t.range} <span className="tabular-nums text-white">{t.cells(range)}</span></span>
               <input type="range" min={0} max={30} value={range} onChange={(e) => setRange(Number(e.target.value))} className="mt-3 w-full accent-[#ff004f]" />
             </label>
             <label className="text-sm text-[#c9c9c9]">
-              <span className="flex justify-between">Robots <span className="tabular-nums text-white">{count}</span></span>
+              <span className="flex justify-between">{t.count} <span className="tabular-nums text-white">{count}</span></span>
               <input type="range" min={1} max={6} value={count} onChange={(e) => setCount(Number(e.target.value))} className="mt-3 w-full accent-[#ff004f]" />
             </label>
             <button type="button" data-cursor="link" onClick={() => setRun((n) => n + 1)} className="rounded-full border border-[#ff004f] px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-[#e60047]">
-              Start over
+              {t.restart}
             </button>
           </div>
           <p className="flex flex-wrap gap-x-8 gap-y-1 px-5 pb-5 text-sm text-[#ababab] sm:px-6">
-            <span>Mapped <strong className="tabular-nums text-white">{stats.mapped}%</strong></span>
-            <span>Repeated discoveries <strong className="tabular-nums text-[#ff9f5c]">{stats.repeated}</strong></span>
-            <span>A simplified illustration, not the research simulator.</span>
+            <span>{t.mapped} <strong className="tabular-nums text-white">{t.percent(stats.mapped)}</strong></span>
+            <span>{t.repeated} <strong className="tabular-nums text-[#ff9f5c]">{stats.repeated}</strong></span>
+            <span>{t.note}</span>
           </p>
         </div>
       </Reveal>

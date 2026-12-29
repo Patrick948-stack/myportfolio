@@ -1,18 +1,9 @@
 import type { ProjectTrack } from "@/types";
 
+/** The two sides of the site. Their names and descriptions are in dictionaries/. */
 export const projectTracks = {
-  mechanical: {
-    title: "Mechanical Engineering & Physics",
-    navLabel: "Mechanical & Physics",
-    description: "Mechanisms, robots, and lab work, from the first sketch to the simulation that tries to break it.",
-    resume: "/my-cv.pdf",
-  },
-  software: {
-    title: "Software Engineering",
-    navLabel: "Software",
-    description: "Web apps for students, tools for a physics lab, and simulators for robot teams.",
-    resume: "/software-engineering-resume.pdf",
-  },
+  mechanical: { resume: "/my-cv.pdf" },
+  software: { resume: "/software-engineering-resume.pdf" },
 } as const;
 
 export type PortfolioTrack = keyof typeof projectTracks;

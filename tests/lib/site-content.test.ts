@@ -1,4 +1,7 @@
 import { describe, expect, it, vi, beforeEach } from "vitest";
+import { seed } from "@/scripts/seed-site-content.mjs";
+import { fillFrench } from "@/scripts/fill-french.mjs";
+import type { Project } from "@/types";
 
 const { rows, resetRows } = vi.hoisted(() => {
   let data: Record<string, unknown> = {};
@@ -42,7 +45,7 @@ vi.mock("@/lib/session", () => ({
   verifySession: vi.fn(() => Promise.resolve({ isAuth: true })),
 }));
 
-const { getSiteContent, updateSiteContent } = await import("@/lib/site-content");
+const { getLocalContent, getSiteContent, updateSiteContent } = await import("@/lib/site-content");
 
 beforeEach(() => {
   resetRows();
@@ -93,6 +96,42 @@ describe("updateSiteContent", () => {
       ],
     });
     expect(services.items[0].title).toBe("Dev");
+  });
+
+  it("keeps every project field when saving", async () => {
+    const project: Required<Project> = {
+      id: "p", title: "T", description: "D", image: "/i.webp", href: "#", demoHref: "https://d.example",
+      track: "both", tags: ["Web"], years: "2026", org: "Lab", role: "Developer", status: "In use",
+      stack: ["Python"], problem: "P", approach: "A", result: "R",
+      gallery: [{ src: "/g.webp", alt: "Alt", caption: "Caption", fr: { alt: "Texte", caption: "Légende" } }],
+      fr: { title: "T", description: "D", years: "Depuis 2026", org: "O", role: "R", status: "S", stack: ["P"], problem: "P", approach: "A", result: "R" },
+    };
+    await updateSiteContent("portfolio", { items: [project] });
+    expect((await getSiteContent("portfolio")).items).toEqual([project]);
+  });
+
+  it("accepts the seeded projects, dossier text included, without changing them", async () => {
+    await updateSiteContent("portfolio", seed.portfolio as { items: Project[] });
+    expect((await getSiteContent("portfolio")).items).toEqual(seed.portfolio.items);
+  });
+
+  // The schema drops what it doesn't know, so a forgotten field would vanish on save.
+  it("keeps the French in every section when saving", async () => {
+    let kept = 0;
+    for (const key of ["hero", "about", "services", "portfolio", "writing", "comingNext"] as const) {
+      const { data, changes } = fillFrench(key, seed[key], new Proxy({}, { has: () => true, getOwnPropertyDescriptor: () => ({ configurable: true, value: "" }), get: (_, text) => `FR ${String(text)}` }));
+      await updateSiteContent(key, data as never);
+      expect(await getSiteContent(key)).toEqual(JSON.parse(JSON.stringify(data)));
+      kept += changes.length;
+    }
+    expect(kept).toBeGreaterThan(300);
+  });
+
+  it("gives visitors one language and the admin both", async () => {
+    await updateSiteContent("writing", { title: "Latest", subtitle: "Thoughts", fr: { title: "Derniers", subtitle: "" } });
+    expect(await getLocalContent("writing", "fr")).toEqual({ title: "Derniers", subtitle: "Thoughts" });
+    expect(await getLocalContent("writing", "en")).toEqual({ title: "Latest", subtitle: "Thoughts" });
+    expect((await getSiteContent("writing")).fr?.title).toBe("Derniers");
   });
 
   it("rejects malformed content instead of saving it", async () => {

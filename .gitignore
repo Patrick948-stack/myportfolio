@@ -51,3 +51,5 @@ MASTER_TECH_GUIDE.md
 next-env.d.ts
 
 .claude/
+# private copies of database text, saved before it is replaced
+/backups/

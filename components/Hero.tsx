@@ -1,11 +1,12 @@
 "use client";
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import type { PointerEvent as ReactPointerEvent } from "react";
 import { motion, useMotionTemplate, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
 import { FaArrowRight, FaCode, FaGears } from "react-icons/fa6";
 import { projectTracks, type PortfolioTrack } from "@/data/project-tracks";
 import Intro from "./Intro";
+import { useLanguage } from "./LanguageProvider";
 import RobotEye from "./RobotEye";
 import Typewriter from "./Typewriter";
 import { useSound } from "./SoundProvider";
@@ -14,9 +15,9 @@ import type { HeroContent } from "@/types";
 const trackIcons = { mechanical: FaGears, software: FaCode };
 
 export default function Hero({ content }: { content: HeroContent }) {
+  const { t, to } = useLanguage();
   const { hover, click } = useSound();
   const reducedMotion = useReducedMotion();
-  const [active, setActive] = useState<PortfolioTrack | null>(null);
   const ref = useRef<HTMLElement>(null);
   const photo = useRef<HTMLDivElement>(null);
   const tagline = useRef<HTMLParagraphElement>(null);
@@ -70,49 +71,30 @@ export default function Hero({ content }: { content: HeroContent }) {
         <RobotEye />
       </div>
 
-      <div className="relative z-10 px-[6%] pb-24 pt-[46svh] md:px-[10%] md:pt-40">
+      <div className="relative z-10 px-[6%] pb-24 pt-[46svh] md:px-[10%] md:pt-40 lg:pb-6">
         <p className="intro-late min-h-[1.5em] text-lg font-medium text-[#ff4d80]">
           <Typewriter words={content.titles} />
         </p>
         <h1 ref={headline} className="mt-2 text-4xl font-semibold leading-none tracking-tight sm:text-6xl lg:text-7xl">{content.headline}</h1>
         <p ref={tagline} className="intro-tagline mt-4 max-w-sm md:mt-5 text-base leading-relaxed text-[#c9c9c9] sm:text-lg">{content.subtitle}</p>
 
-        <nav aria-label="Choose a side of my work" className="intro-last mt-8 grid gap-4 md:mt-12 md:grid-cols-2">
+        {/* Same look as the project cards. On wide screens they sit beside the
+            search button, right along the bottom. */}
+        <nav aria-label={t.hero.choose} className="intro-last mx-auto mt-8 grid max-w-2xl grid-cols-2 gap-3 sm:gap-4">
           {(Object.keys(projectTracks) as PortfolioTrack[]).map((track) => {
             const Icon = trackIcons[track];
-            const { title, description } = projectTracks[track];
             return (
               <Link
                 key={track}
-                href={`/projects/${track}`}
+                href={to(`/projects/${track}`)}
                 data-cursor="link"
-                onMouseEnter={() => {
-                  setActive(track);
-                  hover();
-                }}
-                onMouseLeave={() => setActive(null)}
+                onMouseEnter={hover}
                 onClick={click}
-                className={`group relative isolate flex items-center gap-5 overflow-hidden rounded-2xl border border-white/15 bg-black/50 p-5 backdrop-blur-md transition duration-500 hover:border-[#ff004f] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ff759f] active:scale-[0.98] sm:p-7 ${
-                  active && active !== track ? "md:opacity-50" : ""
-                }`}
+                className="flex items-center gap-3 metal p-4 transition-colors duration-200 hover:border-[#ff004f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff759f]"
               >
-                <span
-                  aria-hidden
-                  className="absolute inset-0 -z-10 origin-left scale-x-0 bg-[#d10041] transition-transform duration-500 ease-out group-hover:scale-x-100 group-focus-visible:scale-x-100"
-                />
-                <Icon
-                  aria-hidden
-                  className={`shrink-0 text-3xl text-[#ff4d80] transition duration-500 group-hover:text-white group-focus-visible:text-white sm:text-4xl ${
-                    track === "mechanical" ? "group-hover:rotate-90" : "group-hover:scale-110"
-                  }`}
-                />
-                <span className="flex-1">
-                  <span className="block text-xl font-semibold leading-tight text-white sm:text-2xl">{title}</span>
-                  <span className="mt-1.5 hidden text-sm leading-relaxed text-[#c9c9c9] transition-colors duration-500 group-hover:text-white sm:block">
-                    {description}
-                  </span>
-                </span>
-                <FaArrowRight aria-hidden className="shrink-0 text-lg text-white transition-transform duration-500 group-hover:translate-x-1.5" />
+                <Icon aria-hidden className="shrink-0 text-xl text-[#ff004f] max-sm:hidden" />
+                <span className="flex-1 font-semibold leading-snug text-white">{t.tracks[track].title}</span>
+                <FaArrowRight aria-hidden className="shrink-0 text-sm text-[#ababab]" />
               </Link>
             );
           })}

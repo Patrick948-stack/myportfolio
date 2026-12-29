@@ -1,9 +1,11 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { FaMountain } from "react-icons/fa6";
+import { useLanguage } from "./LanguageProvider";
 import Reveal from "./Reveal";
 
 export default function DataVizShowcase() {
+  const t = useLanguage().t.everest;
   const plotRef = useRef<HTMLDivElement>(null);
   const [loaded, setLoaded] = useState(false);
 
@@ -43,7 +45,7 @@ export default function DataVizShowcase() {
             xaxis: { visible: false },
             yaxis: { visible: false },
             zaxis: {
-              title: "Elevation (m)",
+              title: t.axis,
               color: "#ababab",
               gridcolor: "#333",
             },
@@ -64,17 +66,16 @@ export default function DataVizShowcase() {
       disposed = true;
       cleanup?.();
     };
-  }, []);
+  }, [t.axis]);
 
   return (
     <section id="visualization" className="px-[6%] py-16 md:px-[10%]">
       <h2 data-smoke="form" className="text-4xl sm:text-6xl font-semibold text-white mb-3">
-        Turn Everest around
+        {t.title}
       </h2>
       <Reveal>
         <p className="text-[#ababab] mb-8 max-w-2xl text-sm leading-relaxed">
-          A 3D elevation map I made at Whitman’s Immersive Stories Lab. Drag to
-          rotate it and scroll or pinch to zoom.
+          {t.intro}
         </p>
       </Reveal>
       <Reveal delay={0.1}>
@@ -84,7 +85,7 @@ export default function DataVizShowcase() {
               <FaMountain className="text-5xl text-white/10" />
               <div className="h-2 w-40 rounded-full bg-white/10" />
               <span className="text-xs text-[#666]">
-                Loading elevation data…
+                {t.loading}
               </span>
             </div>
           )}

@@ -2,6 +2,7 @@ import { fileURLToPath } from "url";
 import path from "path";
 import { Client } from "pg";
 import nextEnv from "@next/env";
+import { dossiers } from "./project-dossiers.mjs";
 
 const { loadEnvConfig } = nextEnv;
 const projectDir = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
@@ -919,6 +920,9 @@ export const seed = {
     subtitle: "Notes on physics, data visualization, and AI research.",
   },
 };
+
+// Text already written above wins over the dossier text.
+seed.portfolio.items = seed.portfolio.items.map((item) => ({ ...dossiers[item.id], ...item }));
 
 async function main() {
   const connectionString = process.env.DATABASE_URL;

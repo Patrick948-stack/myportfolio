@@ -15,11 +15,11 @@ export default function ServicesForm({ content }: { content: ServicesContent }) 
         initialItems={content.items}
         fields={[
           { name: "iconKey", label: "Icon", type: "select", options: SERVICE_ICON_OPTIONS },
-          { name: "title", label: "Title" },
-          { name: "description", label: "Description", type: "textarea" },
-          { name: "extra", label: "Extra note (optional)", type: "textarea" },
-          { name: "stack", label: "Stack / tags", type: "array" },
-          { name: "ctaLabel", label: "Button label" },
+          { name: "title", label: "Title", french: true },
+          { name: "description", label: "Description", type: "textarea", french: true },
+          { name: "extra", label: "Extra note (optional)", type: "textarea", french: true },
+          { name: "stack", label: "Stack / tags", type: "array", french: true },
+          { name: "ctaLabel", label: "Button label", french: true },
           { name: "ctaHref", label: "Button link (e.g. #contact or /blog)" },
           { name: "track", label: "Show on", type: "select", options: ["both", "mechanical", "software"] },
         ]}

@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { FaLink, FaLinkedin, FaSquareXTwitter, FaCheck } from "react-icons/fa6";
 import Magnetic from "@/components/Magnetic";
+import { useLanguage } from "@/components/LanguageProvider";
 import { useSound } from "@/components/SoundProvider";
 
 interface ShareButtonsProps {
@@ -14,6 +15,7 @@ const buttonClass =
 
 export default function ShareButtons({ title, url }: ShareButtonsProps) {
   const [copied, setCopied] = useState(false);
+  const t = useLanguage().t.blog;
   const { click, success } = useSound();
 
   async function handleCopy() {
@@ -32,12 +34,12 @@ export default function ShareButtons({ title, url }: ShareButtonsProps) {
 
   return (
     <div className="flex items-center gap-3">
-      <span className="text-xs uppercase tracking-wider text-[#666]">Share</span>
+      <span className="text-xs uppercase tracking-wider text-[#666]">{t.share}</span>
       <Magnetic strength={0.4}>
         <button
           onClick={handleCopy}
           data-cursor="link"
-          aria-label="Copy link"
+          aria-label={t.copyLink}
           className={buttonClass}
         >
           {copied ? <FaCheck className="text-[#ff004f]" /> : <FaLink />}
@@ -50,7 +52,7 @@ export default function ShareButtons({ title, url }: ShareButtonsProps) {
           rel="noopener noreferrer"
           data-cursor="link"
           onClick={click}
-          aria-label="Share on X"
+          aria-label={t.shareOnX}
           className={buttonClass}
         >
           <FaSquareXTwitter />
@@ -63,7 +65,7 @@ export default function ShareButtons({ title, url }: ShareButtonsProps) {
           rel="noopener noreferrer"
           data-cursor="link"
           onClick={click}
-          aria-label="Share on LinkedIn"
+          aria-label={t.shareOnLinkedIn}
           className={buttonClass}
         >
           <FaLinkedin />

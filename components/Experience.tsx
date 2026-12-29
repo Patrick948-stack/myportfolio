@@ -12,9 +12,11 @@ import {
   FaUsers,
 } from "react-icons/fa6";
 import type { IconType } from "react-icons";
+import type { Dictionary } from "@/dictionaries";
 import type { AboutContent } from "@/types";
 import { EXPERIENCE } from "@/lib/experience-config";
 import { startDots, type Dots } from "@/lib/experience-ribbon";
+import { useLanguage } from "./LanguageProvider";
 import { useSound } from "./SoundProvider";
 
 // Read by the panel rules in globals.css.
@@ -48,10 +50,10 @@ interface Entry {
   body: ReactNode;
 }
 
-function toGroups({ experiences, educations, skills }: AboutContent) {
+function toGroups({ experiences, educations, skills }: AboutContent, t: Dictionary["experience"]) {
   const groups: { label: string; entries: Entry[] }[] = [
     {
-      label: "Work",
+      label: t.work,
       entries: experiences.map((job, i) => ({
         id: `work-${i}`,
         aside: job.period,
@@ -63,13 +65,13 @@ function toGroups({ experiences, educations, skills }: AboutContent) {
       })),
     },
     {
-      label: "Education",
+      label: t.education,
       entries: educations.map((school, i) => ({
         id: `education-${i}`,
         aside: school.year,
         title: school.institution,
         subtitle: school.degree,
-        category: "Education",
+        category: t.education,
         body: (
           <>
             <p>{school.degree}</p>
@@ -79,14 +81,14 @@ function toGroups({ experiences, educations, skills }: AboutContent) {
       })),
     },
     {
-      label: "Skills",
+      label: t.skills,
       entries: skills.map((skill, i) => {
         const Icon = skillIcons[skill.iconKey];
         return {
           id: `skills-${i}`,
           aside: Icon && <Icon aria-hidden />,
           title: skill.category,
-          category: "Skills",
+          category: t.skills,
           body: (
             <ul className="flex flex-wrap gap-2">
               {skill.items.map((item) => (
@@ -102,7 +104,8 @@ function toGroups({ experiences, educations, skills }: AboutContent) {
 }
 
 export default function Experience({ content }: { content: AboutContent }) {
-  const groups = toGroups(content);
+  const t = useLanguage().t.experience;
+  const groups = toGroups(content, t);
   const first = groups[0]?.entries[0].id ?? null;
   // openId is null when every row is folded, which only the accordion allows.
   // closing lists the panels closed most recently, newest first.
@@ -214,7 +217,7 @@ export default function Experience({ content }: { content: AboutContent }) {
   return (
     <section id="experience" className="relative isolate px-[6%] py-16 md:px-[10%]">
       <div ref={dotsRef} aria-hidden className="pointer-events-none absolute inset-0 -z-10" />
-      <h2 data-smoke="form" className="text-4xl font-semibold text-white sm:text-6xl">Experience</h2>
+      <h2 data-smoke="form" className="text-4xl font-semibold text-white sm:text-6xl">{t.title}</h2>
 
       <div ref={listRef} style={timing} className="relative mt-10 wide:min-h-[30rem] wide:pl-[calc(100%-22rem)]">
         {groups.map(({ label, entries }) => (
@@ -265,10 +268,10 @@ export default function Experience({ content }: { content: AboutContent }) {
                           target="_blank"
                           rel="noopener noreferrer"
                           data-cursor="link"
-                          aria-label={`Visit ${entry.title}`}
+                          aria-label={t.visitName(entry.title)}
                           className="mt-5 inline-flex items-center gap-2 border-b-2 border-accent text-white"
                         >
-                          Visit site <FaArrowUpRightFromSquare aria-hidden className="text-xs" />
+                          {t.visit} <FaArrowUpRightFromSquare aria-hidden className="text-xs" />
                         </a>
                       )}
                     </div>

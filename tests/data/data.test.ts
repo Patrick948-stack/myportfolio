@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { dictionaries } from "@/dictionaries";
 import { papers } from "@/data/research";
 
 // Projects and About content used to live in data/projects.ts and
@@ -11,8 +12,10 @@ describe("data/research.ts", () => {
     for (const paper of papers) {
       expect(paper.id.trim()).not.toBe("");
       expect(paper.title.trim()).not.toBe("");
-      expect(paper.description.trim()).not.toBe("");
-      expect(paper.tag.trim()).not.toBe("");
+      for (const { research } of Object.values(dictionaries)) {
+        expect(research.papers[paper.id].description.trim()).not.toBe("");
+        expect(research.papers[paper.id].tag.trim()).not.toBe("");
+      }
       expect(paper.href.startsWith("/")).toBe(true);
       ids.add(paper.id);
     }

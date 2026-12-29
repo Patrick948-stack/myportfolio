@@ -1,40 +1,35 @@
 import Link from "next/link";
 import { FaArrowRight, FaArrowUpRightFromSquare } from "react-icons/fa6";
 import type { WritingItem } from "@/types";
+import { dictionaries, markEnglish } from "@/dictionaries";
+import { formatDate, inLang, type Lang } from "@/lib/language";
 import TiltCard from "@/components/TiltCard";
 
-function formatDate(iso: string): string {
-  return new Date(iso).toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-  });
-}
-
-function estimateReadingTime(html: string): string {
+function readingMinutes(html: string) {
   const words = html
     .replace(/<[^>]*>/g, " ")
     .trim()
     .split(/\s+/)
     .filter(Boolean).length;
-  const minutes = Math.max(1, Math.round(words / 200));
-  return `${minutes} min read`;
+  return Math.max(1, Math.round(words / 200));
 }
 
-export default function ArticleCard({ item }: { item: WritingItem }) {
+export default function ArticleCard({ item, lang = "en" }: { item: WritingItem; lang?: Lang }) {
+  const t = dictionaries[lang];
+  const date = (iso: string) => formatDate(lang, iso, "short");
   if (item.source === "legacy") {
     const post = item.post;
     return (
-      <Link href={`/blog/${post.slug}`} data-cursor="view" className="block h-full">
+      <Link href={inLang(lang, `/blog/${post.slug}`)} data-cursor="view" className="block h-full">
         <CardShell
           tags={post.tags}
           title={post.title}
           excerpt={post.excerpt}
           coverImage={post.coverImage}
         >
-          <span>{formatDate(post.date)}</span>
+          <span>{date(post.date)}</span>
           <span className="flex items-center gap-1 text-[#ff004f]">
-            {post.readingTime} <FaArrowRight className="text-[10px]" />
+            {markEnglish(t, t.blog.minutes(parseInt(post.readingTime)))} <FaArrowRight className="text-[10px]" />
           </span>
         </CardShell>
       </Link>
@@ -42,7 +37,7 @@ export default function ArticleCard({ item }: { item: WritingItem }) {
   }
 
   const article = item.article;
-  const date = formatDate(article.publishedAt ?? article.createdAt);
+  const published = date(article.publishedAt ?? article.createdAt);
 
   if (article.type === "link") {
     return (
@@ -59,9 +54,9 @@ export default function ArticleCard({ item }: { item: WritingItem }) {
           excerpt={article.excerpt}
           coverImage={article.coverImage}
         >
-          <span>{date}</span>
+          <span>{published}</span>
           <span className="flex items-center gap-1 text-[#ff004f]">
-            Read on site <FaArrowUpRightFromSquare className="text-[10px]" />
+            {markEnglish(t, t.blog.readOnSite)} <FaArrowUpRightFromSquare className="text-[10px]" />
           </span>
         </CardShell>
       </a>
@@ -69,16 +64,16 @@ export default function ArticleCard({ item }: { item: WritingItem }) {
   }
 
   return (
-    <Link href={`/blog/${article.slug}`} data-cursor="view" className="block h-full">
+    <Link href={inLang(lang, `/blog/${article.slug}`)} data-cursor="view" className="block h-full">
       <CardShell
         tags={article.tags}
         title={article.title}
         excerpt={article.excerpt}
         coverImage={article.coverImage}
       >
-        <span>{date}</span>
+        <span>{published}</span>
         <span className="flex items-center gap-1 text-[#ff004f]">
-          {estimateReadingTime(article.contentHtml)} <FaArrowRight className="text-[10px]" />
+          {markEnglish(t, t.blog.minutes(readingMinutes(article.contentHtml)))} <FaArrowRight className="text-[10px]" />
         </span>
       </CardShell>
     </Link>
@@ -120,8 +115,8 @@ function CardShell({
             ))}
           </div>
         )}
-        <h3 className="mb-3 text-xl font-semibold leading-snug text-white">{title}</h3>
-        <p className="mb-6 flex-1 text-sm leading-relaxed text-[#ababab]">{excerpt}</p>
+        <h3 lang="en" className="mb-3 text-xl font-semibold leading-snug text-white">{title}</h3>
+        <p lang="en" className="mb-6 flex-1 text-sm leading-relaxed text-[#ababab]">{excerpt}</p>
         <div className="flex items-center justify-between text-xs text-[#666] group-hover:gap-2">
           {children}
         </div>

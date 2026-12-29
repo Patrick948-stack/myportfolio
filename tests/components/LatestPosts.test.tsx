@@ -7,16 +7,16 @@ vi.mock("@/lib/articles", () => ({
 }));
 
 vi.mock("@/lib/site-content", () => ({
-  getSiteContent: vi.fn(),
+  getLocalContent: vi.fn(),
 }));
 
 const { getPublicArticles } = await import("@/lib/articles");
-const { getSiteContent } = await import("@/lib/site-content");
+const { getLocalContent } = await import("@/lib/site-content");
 const { default: LatestPosts } = await import("@/components/blog/LatestPosts");
 
 describe("LatestPosts", () => {
   beforeEach(() => {
-    vi.mocked(getSiteContent).mockResolvedValue({
+    vi.mocked(getLocalContent).mockResolvedValue({
       title: "Latest Writing",
       subtitle: "Notes on physics, data visualization, and AI research.",
     });

@@ -5,6 +5,7 @@ import * as THREE from "three";
 import { ORBIT } from "@/lib/orbit-config";
 import { fillSlots } from "@/lib/orbit-layout";
 import { cardShader, portraitShader, vertexShader } from "@/lib/orbit-shaders";
+import { resizedImage } from "@/lib/projects";
 
 export interface OrbitProject {
   id: string;
@@ -61,9 +62,6 @@ function placeholder(title: string) {
   return new THREE.CanvasTexture(canvas);
 }
 
-/** Asks Next's image service for a small WebP, so screenshots need no second copy. */
-const smallImage = (src: string) => `/_next/image?url=${encodeURIComponent(src)}&w=828&q=75`;
-
 function useTextures(projects: OrbitProject[], portraitSrc: string, depthSrc: string, onFail: () => void) {
   const [textures, setTextures] = useState<Textures | null>(null);
 
@@ -79,7 +77,7 @@ function useTextures(projects: OrbitProject[], portraitSrc: string, depthSrc: st
       return texture;
     };
     const loadCard = async (project: OrbitProject) => {
-      const texture = await (project.image ? loader.loadAsync(smallImage(project.image)) : Promise.reject()).catch(() =>
+      const texture = await (project.image ? loader.loadAsync(resizedImage(project.image, 828)) : Promise.reject()).catch(() =>
         placeholder(project.title)
       );
       return [project.id, keep(texture, THREE.SRGBColorSpace)] as const;

@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { LogoMark } from "./Logo";
 import { INTRO, nextProgress, phase } from "@/lib/intro-config";
+import { splitPath } from "@/lib/language";
 import { createSymbols, loadBackground } from "@/lib/intro-symbols";
 
 declare global {
@@ -236,7 +237,7 @@ export default function Intro({
   // Leaving the page mid-intro must not leave the next page hidden.
   useEffect(
     () => () => {
-      if (location.pathname !== "/") delete document.documentElement.dataset.intro;
+      if (splitPath(location.pathname).path !== "/") delete document.documentElement.dataset.intro;
     },
     [],
   );

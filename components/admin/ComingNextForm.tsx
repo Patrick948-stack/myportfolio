@@ -24,6 +24,9 @@ export default function ComingNextForm({ content }: { content: ComingNextContent
   function update<K extends keyof ComingNextProject>(index: number, field: K, value: ComingNextProject[K]) {
     setItems((prev) => prev.map((item, i) => (i === index ? { ...item, [field]: value } : item)));
   }
+  function updateFrench(index: number, field: keyof NonNullable<ComingNextProject["fr"]>, value: string) {
+    setItems((prev) => prev.map((item, i) => (i === index ? { ...item, fr: { ...item.fr, [field]: value } } : item)));
+  }
   function addProject() {
     setItems((prev) => [...prev, blankProject()]);
   }
@@ -45,14 +48,14 @@ export default function ComingNextForm({ content }: { content: ComingNextContent
       prev.map((item, i) => (i === index ? { ...item, todos: [...item.todos, blankTodo()] } : item))
     );
   }
-  function updateTodo(index: number, todoIndex: number, field: keyof ComingNextTodo, value: string | boolean) {
+  function updateTodo(index: number, todoIndex: number, change: Partial<ComingNextTodo>) {
     setItems((prev) =>
       prev.map((item, i) =>
         i !== index
           ? item
           : {
               ...item,
-              todos: item.todos.map((todo, ti) => (ti === todoIndex ? { ...todo, [field]: value } : todo)),
+              todos: item.todos.map((todo, ti) => (ti === todoIndex ? { ...todo, ...change } : todo)),
             }
       )
     );
@@ -126,6 +129,14 @@ export default function ComingNextForm({ content }: { content: ComingNextContent
                     onChange={(e) => update(index, "name", e.target.value)}
                     className={inputClass}
                   />
+                  <input
+                    lang="fr"
+                    aria-label="Project name in French"
+                    placeholder="In French"
+                    value={item.fr?.name ?? ""}
+                    onChange={(e) => updateFrench(index, "name", e.target.value)}
+                    className={`mt-2 ${inputClass}`}
+                  />
                 </div>
 
                 <div>
@@ -175,6 +186,15 @@ export default function ComingNextForm({ content }: { content: ComingNextContent
                     rows={2}
                     className={inputClass}
                   />
+                  <textarea
+                    lang="fr"
+                    aria-label="Need behind / inspiration in French"
+                    placeholder="In French"
+                    value={item.fr?.needBehind ?? ""}
+                    onChange={(e) => updateFrench(index, "needBehind", e.target.value)}
+                    rows={2}
+                    className={`mt-2 ${inputClass}`}
+                  />
                 </div>
 
                 <div>
@@ -184,6 +204,15 @@ export default function ComingNextForm({ content }: { content: ComingNextContent
                     onChange={(e) => update(index, "description", e.target.value)}
                     rows={3}
                     className={inputClass}
+                  />
+                  <textarea
+                    lang="fr"
+                    aria-label="Project description in French"
+                    placeholder="In French"
+                    value={item.fr?.description ?? ""}
+                    onChange={(e) => updateFrench(index, "description", e.target.value)}
+                    rows={3}
+                    className={`mt-2 ${inputClass}`}
                   />
                 </div>
 
@@ -220,15 +249,26 @@ export default function ComingNextForm({ content }: { content: ComingNextContent
                         <input
                           type="checkbox"
                           checked={todo.done}
-                          onChange={(e) => updateTodo(index, todoIndex, "done", e.target.checked)}
+                          onChange={(e) => updateTodo(index, todoIndex, { done: e.target.checked })}
                           className="h-4 w-4 shrink-0 accent-[#ff004f]"
                           aria-label="Step complete"
                         />
-                        <input
-                          value={todo.text}
-                          onChange={(e) => updateTodo(index, todoIndex, "text", e.target.value)}
-                          className={inputClass}
-                        />
+                        <div className="flex-1">
+                          <input
+                            aria-label="Step"
+                            value={todo.text}
+                            onChange={(e) => updateTodo(index, todoIndex, { text: e.target.value })}
+                            className={inputClass}
+                          />
+                          <input
+                            lang="fr"
+                            aria-label="Step in French"
+                            placeholder="In French"
+                            value={todo.fr?.text ?? ""}
+                            onChange={(e) => updateTodo(index, todoIndex, { fr: { text: e.target.value } })}
+                            className={`mt-1 ${inputClass}`}
+                          />
+                        </div>
                         <button
                           type="button"
                           onClick={() => moveTodo(index, todoIndex, -1)}

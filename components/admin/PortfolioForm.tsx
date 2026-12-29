@@ -12,13 +12,22 @@ export default function PortfolioForm({ content }: { content: PortfolioContent }
         addLabel="Add project"
         initialItems={content.items}
         fields={[
-          { name: "title", label: "Title" },
-          { name: "description", label: "Description", type: "textarea" },
+          { name: "title", label: "Title", french: true },
+          { name: "description", label: "Description", type: "textarea", french: true },
           { name: "track", label: "Show on", type: "select", options: ["software", "mechanical", "both"] },
           { name: "image", label: "Thumbnail image", type: "image" },
           { name: "href", label: "Link (GitHub, live site, or # if none)" },
           { name: "demoHref", label: "Demo link (optional)", type: "url" },
           { name: "tags", label: "Filter tags", type: "array" },
+          { name: "years", label: "Years (for example 2025–26)", french: true },
+          { name: "org", label: "Kind of project (for example Personal project)", french: true },
+          { name: "role", label: "Your role", french: true },
+          { name: "status", label: "Status (for example Tested in simulation)", french: true },
+          { name: "stack", label: "Stack", type: "array", french: true },
+          { name: "problem", label: "Problem", type: "textarea", french: true },
+          { name: "approach", label: "Approach", type: "textarea", french: true },
+          { name: "result", label: "Result", type: "textarea", french: true },
+          { name: "gallery", label: "More images", type: "gallery" },
         ]}
       />
 

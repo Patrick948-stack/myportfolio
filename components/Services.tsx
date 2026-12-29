@@ -11,6 +11,7 @@ import {
   FaCubes,
 } from "react-icons/fa6";
 import type { IconType } from "react-icons";
+import { useLanguage } from "./LanguageProvider";
 import Reveal from "./Reveal";
 import TiltCard from "./TiltCard";
 import { useSound } from "./SoundProvider";
@@ -28,13 +29,14 @@ const iconMap: Record<string, IconType> = {
 };
 
 export default function Services({ content }: { content: ServicesContent }) {
+  const { t, to } = useLanguage();
   const { hover, click } = useSound();
   const { items } = content;
 
   return (
     <section id="services" className="px-[6%] py-16 md:px-[10%]">
       <h2 data-smoke="form" className="text-4xl font-semibold text-white sm:text-6xl">
-        What I Do
+        {t.services.title}
       </h2>
       <div className={`mt-10 grid grid-cols-1 gap-6 ${items.length === 3 ? "md:grid-cols-3 md:grid-rows-2" : "md:grid-cols-2"}`}>
         {items.map((service, i) => {
@@ -78,7 +80,7 @@ export default function Services({ content }: { content: ServicesContent }) {
                 )}
                 {service.ctaHref.startsWith("/") ? (
                   <Link
-                    href={service.ctaHref}
+                    href={to(service.ctaHref)}
                     data-cursor="link"
                     onClick={click}
                     className="relative z-10 mt-5 inline-block w-fit py-1 text-sm font-medium text-white underline decoration-[#ff004f] decoration-2 underline-offset-4 transition-colors duration-300 hover:text-[#ff759f]"

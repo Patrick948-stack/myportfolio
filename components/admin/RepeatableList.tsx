@@ -2,21 +2,31 @@
 
 import { useState } from "react";
 import { uploadImageClient } from "@/lib/upload-client";
+import type { ProjectImage } from "@/types";
 
 export interface ListFieldConfig {
   name: string;
   label: string;
-  type?: "text" | "textarea" | "url" | "select" | "array" | "image";
+  type?: "text" | "textarea" | "url" | "select" | "array" | "image" | "gallery";
   options?: string[];
+  /** Text that visitors read, so it also gets a French box. */
+  french?: boolean;
 }
 
-type ListItem = Record<string, string | string[] | undefined>;
+type ListValue = string | string[] | ProjectImage[] | undefined;
+type ListItem = Record<string, ListValue> & { fr?: never };
+type French = Record<string, string | string[]>;
+
+const frenchOf = (item: ListItem) => (item as { fr?: French }).fr ?? {};
+
+const inputClass =
+  "w-full rounded-lg border border-white/10 bg-[#0a0b0d] px-3 py-2 text-sm text-white outline-none focus:border-[#ff004f]";
 
 function blankItem(fields: ListFieldConfig[]): ListItem {
   return Object.fromEntries(
     fields.map((field) => [
       field.name,
-      field.type === "array" ? [] : field.type === "select" ? field.options?.[0] ?? "" : "",
+      field.type === "array" || field.type === "gallery" ? [] : field.type === "select" ? field.options?.[0] ?? "" : "",
     ])
   );
 }
@@ -34,8 +44,9 @@ function ImageValue({
   return (
     <div>
       {value && (
+        // A clip shows its still picture.
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={value} alt="" className="mb-2 h-24 w-full rounded-lg object-cover" />
+        <img src={value.replace(/\.mp4$/, ".webp")} alt="" className="mb-2 h-24 w-full rounded-lg object-cover" />
       )}
       <input
         id={id}
@@ -60,6 +71,117 @@ function ImageValue({
   );
 }
 
+const splitList = (text: string) => text.split(",").map((s) => s.trim()).filter(Boolean);
+
+/** Keeps the text as typed, so a comma isn't erased before the next word. */
+function CommaList({ id, value, onChange }: { id: string; value: string[]; onChange: (list: string[]) => void }) {
+  const [text, setText] = useState(value.join(", "));
+  // Moving or removing an item puts a different list in this same input.
+  const shown = splitList(text).join() === value.join() ? text : value.join(", ");
+  return (
+    <input
+      id={id}
+      value={shown}
+      onChange={(e) => {
+        setText(e.target.value);
+        onChange(splitList(e.target.value));
+      }}
+      placeholder="Comma separated"
+      className={inputClass}
+    />
+  );
+}
+
+/** The French beside an English field. Left blank, the French page shows the English. */
+function FrenchField({
+  id,
+  field,
+  value,
+  onChange,
+}: {
+  id: string;
+  field: ListFieldConfig;
+  value?: string | string[];
+  onChange: (value: string | string[]) => void;
+}) {
+  return (
+    <div className="mt-2 border-l-2 border-white/10 pl-3">
+      <label htmlFor={id} className="mb-1 block text-xs uppercase tracking-wider text-[#666]">
+        {field.label} in French
+      </label>
+      {field.type === "array" ? (
+        <CommaList id={id} value={(value as string[]) ?? []} onChange={onChange} />
+      ) : field.type === "textarea" ? (
+        <textarea id={id} lang="fr" rows={3} value={(value as string) ?? ""} onChange={(e) => onChange(e.target.value)} className={inputClass} />
+      ) : (
+        <input id={id} lang="fr" value={(value as string) ?? ""} onChange={(e) => onChange(e.target.value)} className={inputClass} />
+      )}
+    </div>
+  );
+}
+
+/** Images with alt text and a caption each. */
+function GalleryValue({
+  id,
+  value,
+  onChange,
+}: {
+  id: string;
+  value: ProjectImage[];
+  onChange: (images: ProjectImage[]) => void;
+}) {
+  const edit = (at: number, change: Partial<ProjectImage>) =>
+    onChange(value.map((image, i) => (i === at ? { ...image, ...change } : image)));
+  return (
+    <div className="flex flex-col gap-3">
+      {value.map((image, i) => (
+        <div key={i} className="flex flex-col gap-2 rounded-lg border border-white/10 p-3">
+          <ImageValue id={i === 0 ? id : `${id}-${i}`} value={image.src} onChange={(src) => edit(i, { src })} />
+          <input
+            aria-label={`Image ${i + 1}: what it shows, for screen readers`}
+            placeholder="What it shows, for screen readers"
+            value={image.alt}
+            onChange={(e) => edit(i, { alt: e.target.value })}
+            className={inputClass}
+          />
+          <input
+            aria-label={`Image ${i + 1}: caption`}
+            placeholder="Caption"
+            value={image.caption}
+            onChange={(e) => edit(i, { caption: e.target.value })}
+            className={inputClass}
+          />
+          {(["alt", "caption"] as const).map((name) => (
+            <input
+              key={name}
+              lang="fr"
+              aria-label={`Image ${i + 1}: ${name === "alt" ? "what it shows" : "caption"}, in French`}
+              placeholder={name === "alt" ? "What it shows, in French" : "Caption in French"}
+              value={image.fr?.[name] ?? ""}
+              onChange={(e) => edit(i, { fr: { ...image.fr, [name]: e.target.value } })}
+              className={inputClass}
+            />
+          ))}
+          <button
+            type="button"
+            onClick={() => onChange(value.filter((_, at) => at !== i))}
+            className="self-start text-xs text-[#ff004f]"
+          >
+            Remove image
+          </button>
+        </div>
+      ))}
+      <button
+        type="button"
+        onClick={() => onChange([...value, { src: "", alt: "", caption: "" }])}
+        className="self-start text-sm font-medium text-[#ff004f]"
+      >
+        + Add image
+      </button>
+    </div>
+  );
+}
+
 export default function RepeatableList({
   name,
   fields,
@@ -77,7 +199,12 @@ export default function RepeatableList({
 }) {
   const [items, setItems] = useState<ListItem[]>(initialItems as ListItem[]);
 
-  function update(index: number, fieldName: string, value: string | string[]) {
+  function updateFrench(index: number, fieldName: string, value: string | string[]) {
+    setItems((prev) =>
+      prev.map((item, i) => (i === index ? ({ ...item, fr: { ...frenchOf(item), [fieldName]: value } } as unknown as ListItem) : item))
+    );
+  }
+  function update(index: number, fieldName: string, value: ListValue) {
     setItems((prev) => prev.map((item, i) => (i === index ? { ...item, [fieldName]: value } : item)));
   }
   function addItem() {
@@ -95,9 +222,6 @@ export default function RepeatableList({
       return next;
     });
   }
-
-  const inputClass =
-    "w-full rounded-lg border border-white/10 bg-[#0a0b0d] px-3 py-2 text-sm text-white outline-none focus:border-[#ff004f]";
 
   return (
     <div>
@@ -174,21 +298,16 @@ export default function RepeatableList({
                         ))}
                       </select>
                     ) : field.type === "array" ? (
-                      <input
+                      <CommaList
                         id={fieldId}
-                        value={Array.isArray(rawValue) ? rawValue.join(", ") : ""}
-                        onChange={(e) =>
-                          update(
-                            index,
-                            field.name,
-                            e.target.value
-                              .split(",")
-                              .map((s) => s.trim())
-                              .filter(Boolean)
-                          )
-                        }
-                        placeholder="Comma separated"
-                        className={inputClass}
+                        value={(rawValue as string[]) ?? []}
+                        onChange={(list) => update(index, field.name, list)}
+                      />
+                    ) : field.type === "gallery" ? (
+                      <GalleryValue
+                        id={fieldId}
+                        value={(rawValue as ProjectImage[]) ?? []}
+                        onChange={(images) => update(index, field.name, images)}
                       />
                     ) : field.type === "image" ? (
                       <ImageValue
@@ -203,6 +322,14 @@ export default function RepeatableList({
                         value={(rawValue as string) ?? ""}
                         onChange={(e) => update(index, field.name, e.target.value)}
                         className={inputClass}
+                      />
+                    )}
+                    {field.french && (
+                      <FrenchField
+                        id={`${fieldId}-fr`}
+                        field={field}
+                        value={frenchOf(item)[field.name]}
+                        onChange={(value) => updateFrench(index, field.name, value)}
                       />
                     )}
                   </div>

@@ -23,6 +23,19 @@ export default function HeroForm({ content }: { content: HeroContent }) {
       </div>
 
       <div>
+        <label htmlFor="titles-fr" className="mb-2 block text-sm text-[#ababab]">
+          Rotating titles in French
+        </label>
+        <input
+          id="titles-fr"
+          name="titles-fr"
+          lang="fr"
+          defaultValue={content.fr?.titles?.join(", ")}
+          className={inputClass}
+        />
+      </div>
+
+      <div>
         <label htmlFor="headline" className="mb-2 block text-sm text-[#ababab]">
           Headline
         </label>
@@ -37,6 +50,20 @@ export default function HeroForm({ content }: { content: HeroContent }) {
       </div>
 
       <div>
+        <label htmlFor="headline-fr" className="mb-2 block text-sm text-[#ababab]">
+          Headline in French
+        </label>
+        <textarea
+          id="headline-fr"
+          name="headline-fr"
+          lang="fr"
+          defaultValue={content.fr?.headline}
+          rows={3}
+          className={inputClass}
+        />
+      </div>
+
+      <div>
         <label htmlFor="subtitle" className="mb-2 block text-sm text-[#ababab]">
           Subtitle
         </label>
@@ -46,6 +73,20 @@ export default function HeroForm({ content }: { content: HeroContent }) {
           defaultValue={content.subtitle}
           rows={4}
           required
+          className={inputClass}
+        />
+      </div>
+
+      <div>
+        <label htmlFor="subtitle-fr" className="mb-2 block text-sm text-[#ababab]">
+          Subtitle in French
+        </label>
+        <textarea
+          id="subtitle-fr"
+          name="subtitle-fr"
+          lang="fr"
+          defaultValue={content.fr?.subtitle}
+          rows={3}
           className={inputClass}
         />
       </div>

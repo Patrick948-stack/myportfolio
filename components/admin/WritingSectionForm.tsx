@@ -24,6 +24,19 @@ export default function WritingSectionForm({ content }: { content: WritingSectio
           className={inputClass}
         />
       </div>
+
+      <div>
+        <label htmlFor="writing-title-fr" className="mb-2 block text-sm text-[#ababab]">
+          Section title in French
+        </label>
+        <input
+          id="writing-title-fr"
+          name="title-fr"
+          lang="fr"
+          defaultValue={content.fr?.title}
+          className={inputClass}
+        />
+      </div>
       <div>
         <label htmlFor="writing-subtitle" className="mb-2 block text-sm text-[#ababab]">
           Section subtitle
@@ -32,6 +45,19 @@ export default function WritingSectionForm({ content }: { content: WritingSectio
           id="writing-subtitle"
           name="subtitle"
           defaultValue={content.subtitle}
+          className={inputClass}
+        />
+      </div>
+
+      <div>
+        <label htmlFor="writing-subtitle-fr" className="mb-2 block text-sm text-[#ababab]">
+          Section subtitle in French
+        </label>
+        <input
+          id="writing-subtitle-fr"
+          name="subtitle-fr"
+          lang="fr"
+          defaultValue={content.fr?.subtitle}
           className={inputClass}
         />
       </div>

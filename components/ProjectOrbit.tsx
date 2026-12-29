@@ -4,6 +4,7 @@ import { Component, useCallback, useEffect, useRef, useState, useSyncExternalSto
 import { FaPause, FaPlay } from "react-icons/fa6";
 import { ORBIT } from "@/lib/orbit-config";
 import type { OrbitProject } from "./ProjectOrbitScene";
+import { useLanguage } from "./LanguageProvider";
 import { useSound } from "./SoundProvider";
 
 // Three.js only loads in the browser, once the stage is close to the screen.
@@ -72,6 +73,7 @@ interface Props {
 
 export default function ProjectOrbit({ projects, portraitSrc, depthSrc }: Props) {
   const stageRef = useRef<HTMLDivElement>(null);
+  const { t } = useLanguage();
   const { click } = useSound();
   const [near, setNear] = useState(false);
   const [onScreen, setOnScreen] = useState(false);
@@ -137,7 +139,7 @@ export default function ProjectOrbit({ projects, portraitSrc, depthSrc }: Props)
         <button
           type="button"
           data-cursor="link"
-          aria-label={paused ? "Play the moving projects" : "Pause the moving projects"}
+          aria-label={paused ? t.orbit.play : t.orbit.pause}
           onClick={() => {
             click();
             setPaused((was) => !was);

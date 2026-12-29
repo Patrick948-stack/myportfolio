@@ -14,9 +14,11 @@ import {
   FaGithub,
 } from "react-icons/fa6";
 import type { IconType } from "react-icons";
+import { useLanguage } from "./LanguageProvider";
 import Reveal from "./Reveal";
 import Magnetic from "./Magnetic";
 import { useSound } from "./SoundProvider";
+import { markEnglish } from "@/dictionaries";
 import type { ContactContent } from "@/types";
 
 const SHEET_URL =
@@ -33,11 +35,12 @@ const socialIconMap: Record<string, IconType> = {
 type Status = "idle" | "sending" | "success" | "error";
 
 const fields = [
-  { name: "Name", type: "text", label: "Your Name" },
-  { name: "email", type: "email", label: "Your Email" },
-];
+  { name: "Name", type: "text", label: "name" },
+  { name: "email", type: "email", label: "email" },
+] as const;
 
 export default function Contact({ content, resumeHref = "/my-cv.pdf" }: { content: ContactContent; resumeHref?: string }) {
+  const { t } = useLanguage();
   const [status, setStatus] = useState<Status>("idle");
   const { click, success: successSound } = useSound();
 
@@ -64,7 +67,7 @@ export default function Contact({ content, resumeHref = "/my-cv.pdf" }: { conten
         <div className="flex flex-wrap justify-between gap-12">
           <div className="flex-[0_0_35%] min-w-[280px]">
             <h2 data-smoke="form" className="text-4xl sm:text-6xl font-semibold text-white mb-8">
-              Contact Me
+              {t.contact.title}
             </h2>
             <Reveal>
               <p className="flex items-center gap-4 mt-6 text-[#ababab]">
@@ -103,7 +106,7 @@ export default function Contact({ content, resumeHref = "/my-cv.pdf" }: { conten
                   onClick={click}
                   className="inline-block bg-[#ff004f] border border-[#ff004f] px-12 py-3.5 rounded-lg text-white transition-colors duration-500 hover:bg-[#cc003f]"
                 >
-                  Download résumé
+                  {markEnglish(t, t.contact.resume)}
                 </a>
               </Magnetic>
             </Reveal>
@@ -122,7 +125,7 @@ export default function Contact({ content, resumeHref = "/my-cv.pdf" }: { conten
                     className="peer w-full bg-[#262626] px-4 pt-6 pb-2 text-white text-lg rounded-lg outline-none border border-transparent focus:border-[#ff004f] transition-colors duration-300 placeholder:text-transparent disabled:opacity-60"
                   />
                   <label className="pointer-events-none absolute left-4 top-4 text-[#666] text-lg transition-all duration-200 peer-focus:top-2 peer-focus:text-xs peer-focus:text-[#ff004f] peer-[:not(:placeholder-shown)]:top-2 peer-[:not(:placeholder-shown)]:text-xs">
-                    {field.label}
+                    {t.contact[field.label]}
                   </label>
                 </div>
               ))}
@@ -135,7 +138,7 @@ export default function Contact({ content, resumeHref = "/my-cv.pdf" }: { conten
                   className="peer w-full bg-[#262626] px-4 pt-6 pb-2 text-white text-lg rounded-lg outline-none border border-transparent focus:border-[#ff004f] transition-colors duration-300 resize-none placeholder:text-transparent disabled:opacity-60"
                 />
                 <label className="pointer-events-none absolute left-4 top-4 text-[#666] text-lg transition-all duration-200 peer-focus:top-2 peer-focus:text-xs peer-focus:text-[#ff004f] peer-[:not(:placeholder-shown)]:top-2 peer-[:not(:placeholder-shown)]:text-xs">
-                  Your Message
+                  {t.contact.message}
                 </label>
               </div>
 
@@ -157,7 +160,7 @@ export default function Contact({ content, resumeHref = "/my-cv.pdf" }: { conten
                         exit={{ opacity: 0, y: -8 }}
                         transition={{ duration: 0.2 }}
                       >
-                        Submit
+                        {t.contact.submit}
                       </motion.span>
                     )}
                     {status === "sending" && (
@@ -178,7 +181,7 @@ export default function Contact({ content, resumeHref = "/my-cv.pdf" }: { conten
                         transition={{ type: "spring", stiffness: 400, damping: 20 }}
                         className="flex items-center gap-2 text-base"
                       >
-                        <FaCheck /> Sent
+                        <FaCheck /> {t.contact.sent}
                       </motion.span>
                     )}
                     {status === "error" && (
@@ -190,7 +193,7 @@ export default function Contact({ content, resumeHref = "/my-cv.pdf" }: { conten
                         transition={{ type: "spring", stiffness: 500, damping: 12 }}
                         className="flex items-center gap-2 text-sm"
                       >
-                        <FaTriangleExclamation /> Retry
+                        <FaTriangleExclamation /> {t.contact.retry}
                       </motion.span>
                     )}
                   </AnimatePresence>
@@ -203,8 +206,8 @@ export default function Contact({ content, resumeHref = "/my-cv.pdf" }: { conten
 
       <div className="w-full text-center py-6 bg-[#262626] font-light mt-5 text-sm">
         <p>
-          Copyright &copy; MMP. Made with{" "}
-          <span className="text-[#ff004f]">♥</span> by Patrick Mulikuza
+          Copyright &copy; MMP. {t.contact.madeWith}{" "}
+          <span className="text-[#ff004f]">♥</span> {t.contact.by}
         </p>
       </div>
     </section>

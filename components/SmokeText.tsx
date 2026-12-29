@@ -20,9 +20,9 @@ const SMOKE = {
   radius: { min: 0.45, max: 0.65 },
   // Gathering starts when the heading's top rises above this share of the screen.
   enterAt: 0.8,
-  // Dissolving starts at this share from the top, but never lower than maxPx:
-  // the menu links park headings 144px down, and those must stay whole.
-  leaveAt: { share: 0.15, maxPx: 136 },
+  // Dissolving starts at this share from the top, but no more than this far below
+  // where the menu links park a section. Its heading sits 40px in, and must stay whole.
+  leaveAt: { share: 0.15, belowPark: 36 },
   // Scroll distance over which a heading dissolves.
   leaveOver: 110,
   // Scrolling faster than this (px per ms) shows the text without the effect.
@@ -315,6 +315,7 @@ function startSmoke(): () => void {
   let resizeTimer = 0;
   let lastTime = 0;
   let lastScroll = window.scrollY;
+  let parkedAt = 0;
   let dirty = false; // is anything painted on the canvas?
   const listeners = new AbortController();
 
@@ -357,7 +358,7 @@ function startSmoke(): () => void {
     lastScroll = window.scrollY;
 
     const reach = Math.min(SMOKE.reach.px, SMOKE.reach.width * width, SMOKE.reach.height * height);
-    const leaveFrom = Math.min(SMOKE.leaveAt.share * height, SMOKE.leaveAt.maxPx);
+    const leaveFrom = Math.min(SMOKE.leaveAt.share * height, parkedAt + SMOKE.leaveAt.belowPark);
     let moving = false;
     if (dirty) renderer.clear();
     dirty = false;
@@ -420,6 +421,7 @@ function startSmoke(): () => void {
     const height = window.innerHeight;
     renderer.canvas.style.width = `${width}px`;
     renderer.canvas.style.height = `${height}px`;
+    parkedAt = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
     renderer.resize(width, height, Math.min(window.devicePixelRatio || 1, SMOKE.maxPixelRatio));
     schedule();
   }

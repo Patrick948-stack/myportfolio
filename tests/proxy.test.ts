@@ -7,7 +7,7 @@ vi.mock("@/lib/session", () => ({
 }));
 
 const { readSessionFromCookieValue } = await import("@/lib/session");
-const { default: proxy } = await import("@/proxy");
+const { config, default: proxy } = await import("@/proxy");
 
 function makeRequest(path: string, cookie?: string) {
   return new NextRequest(`https://example.com${path}`, {
@@ -20,6 +20,16 @@ describe("proxy", () => {
     const res = await proxy(makeRequest("/blog"));
     expect(readSessionFromCookieValue).not.toHaveBeenCalled();
     expect(res.status).toBe(200);
+  });
+
+  it("leaves the language to the address, and French pages alone", async () => {
+    for (const path of ["/", "/fr", "/fr/projects/software", "/fr/admin"]) {
+      const res = await proxy(makeRequest(path));
+      expect(res.headers.get("location")).toBeNull();
+      expect(res.headers.get("x-middleware-rewrite")).toBeNull();
+    }
+    expect(readSessionFromCookieValue).not.toHaveBeenCalled();
+    expect(config.matcher).toEqual(["/admin/:path*"]);
   });
 
   it("redirects unauthenticated requests to /admin to the login page", async () => {

@@ -37,8 +37,8 @@ describe("site content", () => {
 
   it("links every featured article to its own whitman.edu page", () => {
     const hrefs = featuredWriting.map((article) => article.href);
-    expect(hrefs).toHaveLength(10);
-    expect(new Set(hrefs).size).toBe(10);
+    expect(hrefs).toHaveLength(14);
+    expect(new Set(hrefs).size).toBe(14);
     for (const href of hrefs) expect(new URL(href).hostname).toBe("www.whitman.edu");
   });
 });

@@ -12,6 +12,8 @@ import {
 import type { IconType } from "react-icons";
 import { papers } from "@/data/research";
 import { forTrack, type PortfolioTrack } from "@/data/project-tracks";
+import { markEnglish } from "@/dictionaries";
+import { useLanguage } from "./LanguageProvider";
 import Reveal from "./Reveal";
 import TiltCard from "./TiltCard";
 import { useSound } from "./SoundProvider";
@@ -27,12 +29,13 @@ const iconMap: Record<string, IconType> = {
 };
 
 export default function Research({ track }: { track?: PortfolioTrack }) {
+  const { t } = useLanguage();
   const { hover, click } = useSound();
 
   return (
     <section id="research" className="px-[6%] py-16 md:px-[10%]">
       <h2 data-smoke="form" className="text-4xl sm:text-6xl font-semibold text-white">
-        Research &amp; Writing
+        {t.research.title}
       </h2>
       <div className="grid grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-8 mt-12">
         {(track ? forTrack(papers, track) : papers).map((paper, i) => {
@@ -46,13 +49,13 @@ export default function Research({ track }: { track?: PortfolioTrack }) {
               >
                 {Icon && <Icon className="text-4xl text-[#ff004f] mb-4" />}
                 <span className="inline-block bg-[#ff004f]/10 text-[#ff004f] text-xs font-semibold uppercase tracking-wider px-2.5 py-1 rounded mb-4 w-fit">
-                  {paper.tag}
+                  {t.research.papers[paper.id].tag}
                 </span>
-                <h3 className="text-lg font-semibold text-white mb-3 leading-snug">
+                <h3 lang="en" className="text-lg font-semibold text-white mb-3 leading-snug">
                   {paper.title}
                 </h3>
                 <p className="text-[#ababab] text-sm leading-relaxed flex-1">
-                  {paper.description}
+                  {t.research.papers[paper.id].description}
                 </p>
                 <a
                   href={paper.href}
@@ -62,7 +65,7 @@ export default function Research({ track }: { track?: PortfolioTrack }) {
                   onClick={click}
                   className="inline-flex items-center gap-2 mt-5 text-[#ff004f] text-sm font-medium transition-all duration-200 hover:gap-3 w-fit"
                 >
-                  Read Paper <FaArrowUpRightFromSquare className="text-xs" />
+                  {markEnglish(t, t.research.read)} <FaArrowUpRightFromSquare className="text-xs" />
                 </a>
               </TiltCard>
             </Reveal>

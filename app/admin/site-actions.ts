@@ -45,12 +45,19 @@ function slugify(title: string): string {
     .replace(/^-+|-+$/g, "");
 }
 
+const text = (formData: FormData, name: string) => String(formData.get(name) ?? "");
+
 export async function updateHeroAction(formData: FormData): Promise<void> {
   const content: HeroContent = {
     titles: splitCommaList(formData.get("titles")),
     headline: String(formData.get("headline") ?? ""),
     subtitle: String(formData.get("subtitle") ?? ""),
     backgroundImage: String(formData.get("backgroundImage") ?? "") || undefined,
+    fr: {
+      titles: splitCommaList(formData.get("titles-fr")),
+      headline: text(formData, "headline-fr"),
+      subtitle: text(formData, "subtitle-fr"),
+    },
   };
   await updateSiteContent("hero", content);
 }
@@ -64,6 +71,11 @@ export async function updateAboutAction(formData: FormData): Promise<void> {
     skills: parseJsonArray(formData, "skills"),
     experiences: parseJsonArray(formData, "experiences"),
     educations: parseJsonArray(formData, "educations"),
+    fr: {
+      bio: splitParagraphs(formData.get("bio-fr")),
+      bioMechanical: splitParagraphs(formData.get("bioMechanical-fr")),
+      bioSoftware: splitParagraphs(formData.get("bioSoftware-fr")),
+    },
   };
   await updateSiteContent("about", content);
 }
@@ -96,6 +108,7 @@ export async function updateWritingSectionAction(formData: FormData): Promise<vo
   const content: WritingSectionContent = {
     title: String(formData.get("title") ?? ""),
     subtitle: String(formData.get("subtitle") ?? ""),
+    fr: { title: text(formData, "title-fr"), subtitle: text(formData, "subtitle-fr") },
   };
   await updateSiteContent("writing", content);
 }
