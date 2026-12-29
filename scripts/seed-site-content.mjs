@@ -24,7 +24,7 @@ export const seed = {
       "Software"
     ],
     headline: "Patrick Mulikuza",
-    subtitle: "I study mechanical engineering at Lehigh University and write software. Which side would you like to see?"
+    subtitle: "I am a mechanical engineering student with a background in physics and computer science. I like designing new devices and software that solve day-to-day problems. Which side would you like to explore?"
   },
 
   about: {
@@ -37,7 +37,7 @@ export const seed = {
     bioMechanical: [
       "I’m pursuing a B.S. in Mechanical Engineering at Lehigh University. Before that, I spent two years studying physics, computer science, and mathematics at Whitman College.",
       "I work with Prof. Hsuan-Wei Lee on how communication limits affect teams of robots exploring unknown terrain. I’m also a Design Labs Tech Fellow at Wilbur Powerhouse, where I support the electronics, robotics, and fabrication spaces.",
-      "I learn by designing things I’d want to use: a pull-up station that folds away, a tablet stand that balances itself, and a new frame for a balloon-chasing blimp. I’m looking for Summer 2027 internships in robotics, mechatronics, and product design.",
+      "I learn by designing devices that solve problems I encounter in my day-to-day life: a portable pull-up and dip station that folds using a telescoping design, a self-balancing tablet stand that I’ve tested in simulation and plan to train with reinforcement learning, and a new drone frame for a balloon-chasing blimp. I’m looking for Summer 2027 internships in robotics, mechatronics, and product design, and I’m considering a master’s or PhD in robotics and automation.",
     ],
     bioSoftware: [
       "I’m minoring in Computer Science at Lehigh University alongside my Mechanical Engineering degree, after two years of computer science, physics, and mathematics at Whitman College.",

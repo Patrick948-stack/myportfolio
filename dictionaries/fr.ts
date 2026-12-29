@@ -16,7 +16,7 @@ export const fr: Dictionary = {
     mechanical: {
       title: "Génie mécanique et physique",
       navLabel: "Mécanique et physique",
-      description: "Des mécanismes, des robots et du travail de laboratoire, du premier croquis à la simulation qui essaie de tout casser.",
+      description: "Des systèmes télescopiques, des drones autonomes et du travail de laboratoire. Du premier dessin technique aux essais en simulation.",
       switchTo: "Passer au côté mécanique et physique",
       allProjects: "Projets de mécanique et de physique",
     },
@@ -47,7 +47,7 @@ export const fr: Dictionary = {
   },
 
   hero: { choose: "Choisir un côté de mon travail" },
-  trackHero: { resume: "Voir mon CV", projects: "Voir les projets" },
+  trackHero: { resume: "Voir mon CV", projects: "Découvrir mon travail" },
   about: { title: "À propos de moi" },
 
   experience: {

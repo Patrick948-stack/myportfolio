@@ -10,6 +10,7 @@ import RobotEye from "./RobotEye";
 import { useSound } from "./SoundProvider";
 
 const pill = "inline-flex items-center gap-3 rounded-full px-7 py-3.5 text-sm font-medium transition-colors duration-300";
+const outline = `${pill} border border-[#ff004f] text-white hover:bg-[#e60047]`;
 
 export default function TrackHero({ track }: { track: PortfolioTrack }) {
   const { hover, click } = useSound();
@@ -36,15 +37,19 @@ export default function TrackHero({ track }: { track: PortfolioTrack }) {
               <FaFileLines aria-hidden /> {markEnglish(t, t.trackHero.resume)}
             </a>
           </Magnetic>
-          <Magnetic>
-            <a href="#portfolio" data-cursor="link" onMouseEnter={hover} onClick={click} className={`${pill} border border-[#ff004f] text-white hover:bg-[#e60047]`}>
-              {t.trackHero.projects} <FaArrowDown aria-hidden />
-            </a>
-          </Magnetic>
-          <Link href={to(`/projects/${other}`)} data-cursor="link" onClick={click} className="group inline-flex items-center gap-2 py-3 text-sm text-[#ababab] transition-colors hover:text-white">
-            {t.tracks[other].switchTo}
-            <FaArrowRight aria-hidden className="text-xs transition-transform group-hover:translate-x-1" />
-          </Link>
+          {/* Together, so they stay side by side when the row wraps. */}
+          <div className="flex flex-wrap gap-4">
+            <Magnetic>
+              <a href="#portfolio" data-cursor="link" onMouseEnter={hover} onClick={click} className={outline}>
+                {t.trackHero.projects} <FaArrowDown aria-hidden />
+              </a>
+            </Magnetic>
+            <Magnetic>
+              <Link href={to(`/projects/${other}`)} data-cursor="link" onMouseEnter={hover} onClick={click} className={outline}>
+                {t.tracks[other].switchTo} <FaArrowRight aria-hidden />
+              </Link>
+            </Magnetic>
+          </div>
         </div>
       </motion.div>
     </header>

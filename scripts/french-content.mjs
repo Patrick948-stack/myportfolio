@@ -4,8 +4,8 @@
 //
 // Sentences are worded to avoid masculine and feminine forms for a person.
 export const french = {
-  "I study mechanical engineering at Lehigh University and write software. Which side would you like to see?":
-    "J’étudie le génie mécanique à Lehigh University et j’écris des logiciels. Quel côté voulez-vous voir ?",
+  "I am a mechanical engineering student with a background in physics and computer science. I like designing new devices and software that solve day-to-day problems. Which side would you like to explore?":
+    "J’étudie le génie mécanique, avec une formation en physique et en informatique. J’aime concevoir de nouveaux appareils et logiciels qui résolvent des problèmes du quotidien. Quel côté voulez-vous explorer ?",
   "I’m pursuing a B.S. in Mechanical Engineering with a minor in Computer Science at Lehigh University after two years of computer science, physics, and mathematics at Whitman College.":
     "Je prépare un B.S. en génie mécanique avec une mineure en informatique à Lehigh University, après deux ans d’informatique, de physique et de mathématiques à Whitman College.",
   "At Lehigh, I work with Prof. Hsuan-Wei Lee on how communication limits affect teams of robots exploring unknown terrain. I’m also a Design Labs Tech Fellow at Wilbur Powerhouse, where I support electronics, robotics, and fabrication spaces.":
@@ -16,8 +16,8 @@ export const french = {
     "Je prépare un B.S. en génie mécanique à Lehigh University. Avant cela, j’ai étudié pendant deux ans la physique, l’informatique et les mathématiques à Whitman College.",
   "I work with Prof. Hsuan-Wei Lee on how communication limits affect teams of robots exploring unknown terrain. I’m also a Design Labs Tech Fellow at Wilbur Powerhouse, where I support the electronics, robotics, and fabrication spaces.":
     "Je travaille avec Prof. Hsuan-Wei Lee sur l’effet des limites de communication sur des équipes de robots explorant un terrain inconnu. Je suis aussi Design Labs Tech Fellow à Wilbur Powerhouse, où j’apporte mon aide dans les espaces d’électronique, de robotique et de fabrication.",
-  "I learn by designing things I’d want to use: a pull-up station that folds away, a tablet stand that balances itself, and a new frame for a balloon-chasing blimp. I’m looking for Summer 2027 internships in robotics, mechatronics, and product design.":
-    "J’apprends en concevant des choses que j’aimerais utiliser : une station de tractions qui se replie, un support de tablette qui s’équilibre tout seul et une nouvelle structure pour un dirigeable chasseur de ballons. Je cherche un stage pour l’été 2027 en robotique, en mécatronique ou en conception de produits.",
+  "I learn by designing devices that solve problems I encounter in my day-to-day life: a portable pull-up and dip station that folds using a telescoping design, a self-balancing tablet stand that I’ve tested in simulation and plan to train with reinforcement learning, and a new drone frame for a balloon-chasing blimp. I’m looking for Summer 2027 internships in robotics, mechatronics, and product design, and I’m considering a master’s or PhD in robotics and automation.":
+    "J’apprends en concevant des appareils qui résolvent des problèmes de mon quotidien : une station de tractions et de dips portable qui se replie grâce à un système télescopique, un support de tablette qui s’équilibre tout seul, testé en simulation et que je compte entraîner par apprentissage par renforcement, et une nouvelle structure de drone pour un dirigeable chasseur de ballons. Je cherche un stage pour l’été 2027 en robotique, en mécatronique ou en conception de produits, et j’envisage un master ou un doctorat en robotique et automatisation.",
   "I’m minoring in Computer Science at Lehigh University alongside my Mechanical Engineering degree, after two years of computer science, physics, and mathematics at Whitman College.":
     "À Lehigh University, je prépare une mineure en informatique en parallèle de mon diplôme de génie mécanique, après deux ans d’informatique, de physique et de mathématiques à Whitman College.",
   "At Whitman, I built a desktop app to replace a physics lab’s LabVIEW setup. It controls the camera and signal generator and shows plate vibrations live. At Lehigh, I’m building the simulator and dashboard for research on robot teams with limited communication.":

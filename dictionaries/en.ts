@@ -19,7 +19,7 @@ export const en = {
     mechanical: {
       title: "Mechanical Engineering & Physics",
       navLabel: "Mechanical & Physics",
-      description: "Mechanisms, robots, and lab work, from the first sketch to the simulation that tries to break it.",
+      description: "Telescoping designs, autonomous drones, and lab work. From the initial engineering drawing to the simulation tests.",
       switchTo: "Switch to Mechanical & Physics",
       allProjects: "Mechanical & Physics projects",
     },
@@ -50,7 +50,7 @@ export const en = {
   },
 
   hero: { choose: "Choose a side of my work" },
-  trackHero: { resume: "View résumé", projects: "See projects" },
+  trackHero: { resume: "View résumé", projects: "Explore my work" },
   about: { title: "About Me" },
 
   experience: {
