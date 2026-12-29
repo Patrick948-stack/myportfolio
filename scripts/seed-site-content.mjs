@@ -106,6 +106,7 @@ export const seed = {
         period: "Oct 2026 – Present",
         role: "Mechanical Engineering Research Intern",
         org: "Lehigh University",
+        category: "Robotics",
         description: "Studying how communication range affects a team of robots exploring unknown terrain. I built the grid simulation that measures coverage, duplicated effort, and network connectivity.",
       },
       {
@@ -113,6 +114,7 @@ export const seed = {
         period: "Oct 2026 – Present",
         role: "Mechanical Engineering Research Intern",
         org: "Lehigh University",
+        category: "Robotics",
         description: "Built a Python simulator, an experiment runner, and a local dashboard for replaying trials and inspecting robot paths, map coverage, and metrics.",
       },
       {
@@ -120,6 +122,7 @@ export const seed = {
         period: "Sep 2026 – Present",
         role: "Design Labs Tech Fellow",
         org: "Wilbur Powerhouse, Lehigh University",
+        category: "Makerspace",
         description: "Support the electronics and robotics studios, makerspace, and additive manufacturing lab, as well as the Integrated Product Development Zone and Materials Store.",
       },
       {
@@ -127,6 +130,7 @@ export const seed = {
         period: "Started May 2026",
         role: "Highberg Physics Research Assistant",
         org: "Hoffman Physics Research Lab, Whitman College",
+        category: "Physics",
         description: "Worked on laser speckle interferometry for violin and viola plates. I connected the camera and signal generator so the lab can sweep through frequencies and watch the vibration patterns live.",
       },
       {
@@ -134,6 +138,7 @@ export const seed = {
         period: "Started May 2026",
         role: "Highberg Physics Research Assistant",
         org: "Hoffman Physics Research Lab, Whitman College",
+        category: "Physics",
         description: "Built a cross-platform Python app to replace a LabVIEW workflow. It handles camera capture, signal-generator control, frequency sweeps, live vibration images, and intensity plots.",
       },
       {
@@ -141,6 +146,7 @@ export const seed = {
         period: "Nov – Dec 2025",
         role: "Student Data Visualizer",
         org: "Whitman College Immersive Stories Lab",
+        category: "Data visualization",
         description: "Turned climate and elevation datasets into interactive Plotly visualizations. The lab selected the climate visualizations for future use in its immersive display.",
       },
       {
@@ -148,6 +154,7 @@ export const seed = {
         period: "Started Sep 2025",
         role: "ACM Board Member",
         org: "Whitman College",
+        category: "Leadership",
         description: "Helped design the Whitman Innovation Lab and led workshops on GitHub and portfolio development.",
       },
     ],

@@ -25,6 +25,7 @@ const siteLinks: NavLink[] = [
 
 const trackLinks: NavLink[] = [
   { label: "About", href: "#about" },
+  { label: "Experience", href: "#experience" },
   { label: "Projects", href: "#portfolio" },
   { label: "Research", href: "#research" },
   writingLink,

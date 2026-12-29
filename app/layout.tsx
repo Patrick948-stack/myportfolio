@@ -28,9 +28,9 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body className="min-h-full bg-[#0a0b0d] text-white antialiased font-sans">
-        {/* Fade-ins start invisible, so without JavaScript they need showing. */}
+        {/* Without JavaScript, show fade-ins and closed Experience panels. */}
         <noscript>
-          <style>{`[style*="opacity:0"]{opacity:1!important;transform:none!important}`}</style>
+          <style>{`[style*="opacity:0"]{opacity:1!important;transform:none!important}[data-experience-panel]{display:block!important;position:static!important;width:auto!important;visibility:visible!important;opacity:1!important;clip-path:none!important}`}</style>
         </noscript>
         <SoundProvider>
           <SiteChrome>{children}</SiteChrome>

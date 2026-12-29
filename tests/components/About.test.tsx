@@ -17,11 +17,9 @@ const content: AboutContent = {
 };
 
 describe("About", () => {
-  it("renders About section with tabs", () => {
+  it("shows the bio", () => {
     renderWithProviders(<About content={content} />);
     expect(screen.getByText(/About Me/i)).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /skills/i })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /experience/i })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /education/i })).toBeInTheDocument();
+    expect(screen.getByText("Paragraph two.")).toBeInTheDocument();
   });
 });

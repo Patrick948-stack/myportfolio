@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import About from "@/components/About";
+import Experience from "@/components/Experience";
 import ComingNext from "@/components/ComingNext";
 import Contact from "@/components/Contact";
 import DataVizShowcase from "@/components/DataVizShowcase";
@@ -42,19 +43,19 @@ export default async function ProjectTrackPage({ params }: Props) {
     getSiteContent("contact"),
   ]);
   const trackBio = track === "mechanical" ? about.bioMechanical : about.bioSoftware;
+  const trackAbout = {
+    ...about,
+    bio: trackBio?.length ? trackBio : about.bio,
+    skills: forTrack(about.skills, track),
+    experiences: forTrack(about.experiences, track),
+  };
 
   return (
     // The key gives each side fresh tabs and filters when you switch.
     <main key={track}>
       <TrackHero track={track} />
-      <About
-        content={{
-          ...about,
-          bio: trackBio?.length ? trackBio : about.bio,
-          skills: forTrack(about.skills, track),
-          experiences: forTrack(about.experiences, track),
-        }}
-      />
+      <About content={trackAbout} />
+      <Experience content={trackAbout} />
       <Portfolio content={{ items: forTrack(portfolio.items, track, "software") }} />
       {track === "mechanical" ? <StationViewer /> : <DataVizShowcase />}
       <RobotTeam />

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";
-import SmokeText, { ramp } from "@/components/SmokeText";
+import SmokeText from "@/components/SmokeText";
+import { ramp } from "@/lib/dots";
 
 describe("SmokeText", () => {
   it("leaves the heading visible when the browser cannot draw", async () => {

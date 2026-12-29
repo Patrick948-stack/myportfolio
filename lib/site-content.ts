@@ -16,6 +16,8 @@ const experienceSchema = z.object({
   role: z.string(),
   org: z.string(),
   description: z.string(),
+  category: z.string().optional(),
+  link: z.string().optional(),
   track: trackSchema,
 });
 const educationSchema = z.object({

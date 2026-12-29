@@ -74,6 +74,8 @@ export default function AboutForm({ content }: { content: AboutContent }) {
             { name: "period", label: "Period (e.g. Jan 2025 – Present)" },
             { name: "role", label: "Role" },
             { name: "org", label: "Organization" },
+            { name: "category", label: "Category (e.g. Robotics)" },
+            { name: "link", label: "Link (optional)", type: "url" },
             { name: "description", label: "Description", type: "textarea" },
             { name: "track", label: "Show on", type: "select", options: ["both", "mechanical", "software"] },
           ]}

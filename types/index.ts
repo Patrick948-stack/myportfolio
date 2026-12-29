@@ -33,6 +33,8 @@ export interface Experience {
   role: string;
   org: string;
   description: string;
+  category?: string;
+  link?: string;
   track?: ProjectTrack;
 }
 

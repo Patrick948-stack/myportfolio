@@ -1,5 +1,6 @@
 "use client";
 import { useEffect } from "react";
+import { dotContext, dotProgram, GLSL_RAMP, ramp, seededRandom, toColor as readColor, toCss, type Color } from "@/lib/dots";
 
 // Headings marked data-smoke="form" gather out of smoke as they scroll in and
 // dissolve as they leave at the top. The HTML text never goes away: only its
@@ -32,8 +33,6 @@ const SMOKE = {
 const FLOATS = 8; // x, y, order, along, and four random numbers per grain
 const SAMPLE_SCALE = 2;
 
-type Color = [number, number, number];
-
 interface Heading {
   el: HTMLElement;
   /** 0 = still smoke, 1 = settled. */
@@ -65,22 +64,6 @@ interface Renderer {
   draw(heading: Heading, frame: Frame): void;
   forget(heading: Heading): void;
   destroy(): void;
-}
-
-export function ramp(x: number, lo: number, hi: number) {
-  const t = Math.min(1, Math.max(0, (x - lo) / (hi - lo)));
-  return t * t * (3 - 2 * t);
-}
-
-// The same seed every time, so the smoke moves the same way every time.
-function seededRandom(seed: number) {
-  let a = seed;
-  return () => {
-    a = (a + 0x6d2b79f5) | 0;
-    let t = Math.imul(a ^ (a >>> 15), 1 | a);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
 }
 
 /* ---------- Sampling: turn the drawn text into a list of points ---------- */
@@ -148,6 +131,7 @@ function sampleText(el: HTMLElement, ctx: CanvasRenderingContext2D, maxGrains: n
 
   const total = found.length / 4;
   const count = Math.min(total, maxGrains);
+  // The same seed every time, so the smoke moves the same way every time.
   const random = seededRandom(7);
   const points = new Float32Array(count * FLOATS);
   for (let i = 0; i < count; i++) {
@@ -170,11 +154,7 @@ uniform float uIn, uOut, uReach, uCount, uRatio, uVisibility, uRedShare, uJitter
 uniform vec2 uRadius;
 uniform vec3 uText, uGray, uRed;
 out vec4 vColor;
-
-float ramp(float x, float lo, float hi) {
-  float t = clamp((x - lo) / (hi - lo), 0.0, 1.0);
-  return t * t * (3.0 - 2.0 * t);
-}
+${GLSL_RAMP}
 float travel(float phase) {
   float start = 0.17 * aPoint.z + 0.06 + 0.056 * aPoint.w + 0.055 * aRandom.x;
   float end = 0.645 + 0.245 * aPoint.z + 0.057 * aPoint.w + 0.04 * aRandom.y;
@@ -198,36 +178,11 @@ void main() {
   vColor = vec4(mix(uText, tint, ramp(loose, 0.0, 0.45)) * alpha, alpha);
 }`;
 
-const FRAGMENT = `#version 300 es
-precision mediump float;
-in vec4 vColor;
-out vec4 color;
-void main() {
-  color = vColor * (1.0 - smoothstep(0.25, 0.5, length(gl_PointCoord - 0.5)));
-}`;
-
 function webglRenderer(canvas: HTMLCanvasElement, maxGrains: number, gray: Color, red: Color): Renderer | null {
-  const gl = canvas.getContext("webgl2", { alpha: true, antialias: false, depth: false, powerPreference: "low-power" });
+  const gl = dotContext(canvas);
   if (!gl) return null;
-
-  const program = gl.createProgram();
-  for (const [type, source] of [[gl.VERTEX_SHADER, VERTEX], [gl.FRAGMENT_SHADER, FRAGMENT]] as const) {
-    const shader = gl.createShader(type)!;
-    gl.shaderSource(shader, source);
-    gl.compileShader(shader);
-    gl.attachShader(program, shader);
-    gl.deleteShader(shader);
-  }
-  gl.linkProgram(program);
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-    gl.deleteProgram(program);
-    return null;
-  }
-  gl.useProgram(program);
-  gl.enable(gl.BLEND);
-  gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-  gl.enableVertexAttribArray(0);
-  gl.enableVertexAttribArray(1);
+  const program = dotProgram(gl, VERTEX);
+  if (!program) return null;
   const at = (name: string) => gl.getUniformLocation(program, name);
   const uniforms = {
     origin: at("uOrigin"), phaseIn: at("uIn"), phaseOut: at("uOut"), reach: at("uReach"),
@@ -290,7 +245,6 @@ function canvasRenderer(canvas: HTMLCanvasElement, maxGrains: number, gray: Colo
   if (!ctx) return null;
   let width = 0;
   let height = 0;
-  const css = (c: Color) => `rgb(${c.map((v) => Math.round(v * 255)).join(" ")})`;
   const travel = (phase: number, order: number, along: number, n: number, q: number) =>
     ramp(phase, 0.17 * order + 0.06 + 0.056 * along + 0.055 * n, 0.645 + 0.245 * order + 0.057 * along + 0.04 * q);
   const lean = (distance: number, reach: number) => 0.35 * Math.min(1, Math.max(-1, distance / (reach * 3)));
@@ -320,7 +274,7 @@ function canvasRenderer(canvas: HTMLCanvasElement, maxGrains: number, gray: Colo
         const dx = 0.65 * Math.cos(curl) + 2 * SMOKE.jitter * (w - 0.5) + lean(width / 2 - x - px, reach);
         const dy = 0.53 * Math.sin(1.3 * curl) + 2 * SMOKE.jitter * (((n * 7 + q) % 1) - 0.5) + lean(height / 2 - y - py, reach);
         ctx.globalAlpha = alpha;
-        ctx.fillStyle = css(loose < 0.2 ? color : (v * 17) % 1 < SMOKE.redShare ? red : gray);
+        ctx.fillStyle = toCss(loose < 0.2 ? color : (v * 17) % 1 < SMOKE.redShare ? red : gray);
         ctx.fillRect(x + px + dx * reach * loose - 0.6, y + py + dy * reach * loose - 0.6, 1.2, 1.2);
       }
       ctx.globalAlpha = 1;
@@ -339,13 +293,7 @@ function startSmoke(): () => void {
   const sampler = elements.length ? document.createElement("canvas").getContext("2d", { willReadFrequently: true }) : null;
   if (!sampler) return () => {};
 
-  const toColor = (value: string): Color => {
-    sampler.canvas.width = sampler.canvas.height = 1;
-    sampler.fillStyle = value;
-    sampler.fillRect(0, 0, 1, 1);
-    const [r, g, b] = sampler.getImageData(0, 0, 1, 1).data;
-    return [r / 255, g / 255, b / 255];
-  };
+  const toColor = (value: string) => readColor(sampler, value);
   const tokens = getComputedStyle(document.documentElement);
   const gray = toColor(tokens.getPropertyValue("--color-muted"));
   const red = toColor(tokens.getPropertyValue("--color-accent"));

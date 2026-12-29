@@ -11,6 +11,45 @@
   --font-sans: var(--font-newsreader);
 }
 
+/* Room for two columns, and a pointer that can hover. */
+@custom-variant wide {
+  @media (min-width: 820px) and (hover: hover) {
+    @slot;
+  }
+}
+
+/* Experience panels wipe toward and away from the list. Transitions pick up
+   from wherever a panel is, so changing your mind mid-wipe never jumps. */
+@media (min-width: 820px) and (hover: hover) {
+  [data-experience-panel] {
+    visibility: hidden;
+    opacity: 0;
+    clip-path: inset(0 0 0 100%);
+  }
+  [data-experience-panel="closing"] {
+    transition:
+      clip-path var(--close-wipe) var(--wipe-ease),
+      opacity var(--close-wipe) ease-in,
+      visibility 0s var(--close-wipe);
+  }
+  /* The solid backing keeps a leaving panel's text from showing through. */
+  [data-experience-panel="open"] {
+    z-index: 1;
+    visibility: visible;
+    opacity: 1;
+    clip-path: inset(0);
+    background: color-mix(in srgb, var(--color-muted) 3%, var(--color-background));
+    transition:
+      clip-path var(--open-wipe) var(--wipe-ease),
+      opacity var(--open-fade) ease-out;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-experience-panel] {
+    transition: none !important;
+  }
+}
+
 html {
   scroll-behavior: smooth;
 }
