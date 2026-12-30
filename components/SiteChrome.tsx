@@ -6,6 +6,7 @@ import CommandPalette from "@/components/CommandPalette";
 export default function SiteChrome({ children }: { children: React.ReactNode }) {
   return (
     <>
+      <div aria-hidden className="page-light" />
       <Navbar />
       {children}
       <CustomCursor />

@@ -61,7 +61,7 @@ export default function SiteDocument({ lang, chrome = true, children }: { lang: 
         <script dangerouslySetInnerHTML={{ __html: introScript }} />
         {/* Without JavaScript, show fade-ins and closed Experience panels. */}
         <noscript>
-          <style>{`[style*="opacity:0"]{opacity:1!important;transform:none!important}[data-experience-panel]{display:block!important;position:static!important;width:auto!important;visibility:visible!important;opacity:1!important;clip-path:none!important}`}</style>
+          <style>{`[style*="opacity:0"],.reveal{opacity:1!important;transform:none!important}[data-experience-panel]{display:block!important;position:static!important;width:auto!important;visibility:visible!important;opacity:1!important;clip-path:none!important}`}</style>
         </noscript>
         {chrome ? (
           <LanguageProvider lang={lang}>

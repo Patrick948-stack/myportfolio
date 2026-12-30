@@ -1,24 +1,39 @@
 "use client";
-import { motion } from "framer-motion";
-import type { ReactNode } from "react";
+import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 
 interface RevealProps {
   children: ReactNode;
+  /** Comes in a little later than its neighbors: 0.1 is about 60px of scrolling. */
   delay?: number;
-  y?: number;
   className?: string;
 }
 
-export default function Reveal({ children, delay = 0, y = 40, className }: RevealProps) {
+/**
+ * Tilts up into place as it scrolls in and eases away as it leaves. The motion
+ * is in globals.css (.reveal) and follows the scroll itself, without JavaScript.
+ * Browsers that can't do that yet get a one-time fade instead.
+ */
+export default function Reveal({ children, delay = 0, className = "" }: RevealProps) {
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || globalThis.CSS?.supports?.("animation-timeline: view()")) return;
+    const observer = new IntersectionObserver(
+      (updates) => {
+        if (!updates.some((update) => update.isIntersecting)) return;
+        el.dataset.seen = "";
+        observer.disconnect();
+      },
+      { rootMargin: "0px 0px -60px" }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <motion.div
-      className={className}
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.7, delay, ease: [0.16, 1, 0.3, 1] }}
-    >
+    <div ref={ref} className={`reveal ${className}`} style={{ "--late": delay } as CSSProperties}>
       {children}
-    </motion.div>
+    </div>
   );
 }

@@ -182,6 +182,129 @@ html:has(dialog[open]) {
   }
 }
 
+/* Scroll motion. Things rise into view as if the page were wrapped around a
+   turning drum: tilted back at the bottom, flat in the middle, tilted away at
+   the top. The scroll position drives it directly, so it runs both ways, stops
+   when you stop, and stays off the main thread. Without support for that, or
+   with reduced motion, everything is simply in place. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal,
+    .stand-up,
+    .fade-through {
+      animation:
+        arrive linear both,
+        leave linear forwards;
+      animation-timeline: view();
+    }
+    .reveal {
+      --from: perspective(1200px) translateY(72px) rotateX(-16deg) scale(0.96);
+      --to: perspective(1200px) translateY(-24px) rotateX(12deg) scale(0.97);
+      animation-range:
+        entry calc(var(--late, 0) * 600px) entry calc(260px + var(--late, 0) * 600px),
+        exit-crossing max(0%, 100% - 200px) exit-crossing 100%;
+    }
+    /* The carousel and the wall: they lie back, then stand up. */
+    .stand-up {
+      --from: perspective(1400px) translateY(110px) rotateX(-38deg) scale(0.78);
+      --to: perspective(1400px) translateY(-30px) rotateX(24deg) scale(0.9);
+      animation-range:
+        entry 0% entry 75%,
+        exit-crossing 45% exit-crossing 100%;
+    }
+    .fade-through {
+      --from: none;
+      --to: none;
+      animation-range:
+        entry 0px entry 140px,
+        exit-crossing max(0%, 100% - 120px) exit-crossing 100%;
+    }
+    /* The top of a page sinks back as you leave it. */
+    .recede {
+      --to: translateY(90px) scale(0.94);
+      animation: leave linear forwards;
+      animation-timeline: view();
+      animation-range: exit 5% exit 90%;
+    }
+    /* A dim red light that wanders down the page with you. */
+    .page-light {
+      animation: wander linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+  @supports not (animation-timeline: view()) {
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition:
+        opacity 0.7s calc(var(--late, 0) * 1s) cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.7s calc(var(--late, 0) * 1s) cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal[data-seen] {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+@media print {
+  .reveal,
+  .stand-up,
+  .fade-through,
+  .recede {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+.page-light {
+  position: fixed;
+  z-index: -10;
+  left: 50%;
+  top: 50%;
+  width: 110vmax;
+  height: 110vmax;
+  margin: -55vmax;
+  opacity: 0;
+  pointer-events: none;
+  background: radial-gradient(closest-side, rgb(255 0 79 / 0.13), rgb(255 0 79 / 0.045) 50%, transparent);
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: var(--from);
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+}
+@keyframes leave {
+  to {
+    opacity: 0;
+    transform: var(--to);
+  }
+}
+@keyframes wander {
+  0% {
+    opacity: 0;
+    transform: translate(42vw, -30vh);
+  }
+  12% {
+    opacity: 0.8;
+  }
+  30% {
+    transform: translate(-40vw, 10vh);
+  }
+  55% {
+    transform: translate(38vw, 20vh);
+  }
+  80% {
+    opacity: 0.8;
+    transform: translate(-34vw, -5vh);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(10vw, 45vh);
+  }
+}
+
 /* Loading intro. The script in components/SiteDocument.tsx sets data-intro before first paint, so
    without JavaScript the intro never shows. Until its turn, everything else on
    the page stays in the HTML but is invisible and can't take focus. */

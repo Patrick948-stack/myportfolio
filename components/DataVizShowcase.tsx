@@ -68,6 +68,30 @@ export default function DataVizShowcase() {
     };
   }, [t.axis]);
 
+  // The map would swallow every scroll that passes over it and stop the page.
+  // Until someone clicks or taps it, scrolling and swiping go to the page.
+  useEffect(() => {
+    const container = plotRef.current;
+    if (!container) return;
+    let inUse = false;
+    const listeners = new AbortController();
+    const { signal } = listeners;
+    const pass = (event: Event) => {
+      if (!inUse) event.stopPropagation();
+    };
+    for (const name of ["wheel", "touchstart", "touchmove"]) {
+      container.addEventListener(name, pass, { capture: true, passive: true, signal });
+    }
+    container.addEventListener("click", () => (inUse = true), { capture: true, signal });
+    container.addEventListener("pointerleave", (event) => {
+      if (event.pointerType === "mouse") inUse = false;
+    }, { signal });
+    document.addEventListener("pointerdown", (event) => {
+      if (!container.contains(event.target as Node)) inUse = false;
+    }, { signal });
+    return () => listeners.abort();
+  }, []);
+
   return (
     <section id="visualization" className="px-[6%] py-16 md:px-[10%]">
       <h2 data-smoke="form" className="text-4xl sm:text-6xl font-semibold text-white mb-3">

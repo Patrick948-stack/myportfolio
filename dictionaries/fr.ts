@@ -133,7 +133,7 @@ export const fr: Dictionary = {
 
   everest: {
     title: "Faites tourner l’Everest",
-    intro: "Une carte du relief en 3D que j’ai réalisée à l’Immersive Stories Lab de Whitman. Faites-la glisser pour la tourner, puis défilez ou pincez pour zoomer.",
+    intro: "Une carte du relief en 3D que j’ai réalisée à l’Immersive Stories Lab de Whitman. Cliquez ou appuyez dessus, puis faites-la glisser pour la tourner, et défilez ou pincez pour zoomer.",
     loading: "Chargement du relief…",
     axis: "Altitude (m)",
   },

@@ -237,7 +237,7 @@ export default function Experience({ content }: { content: AboutContent }) {
                       onPointerEnter={() => handleEnter(entry.id)}
                       onPointerLeave={() => window.clearTimeout(hoverTimer.current)}
                       onFocus={() => isWide() && show(entry.id)}
-                      className="group grid w-full grid-cols-[6rem_1fr] items-baseline gap-x-4 rounded-sm py-3.5 text-left outline-offset-4 focus-visible:outline-2 focus-visible:outline-accent"
+                      className="fade-through group grid w-full grid-cols-[6rem_1fr] items-baseline gap-x-4 rounded-sm py-3.5 text-left outline-offset-4 focus-visible:outline-2 focus-visible:outline-accent"
                     >
                       <span className={`text-sm leading-snug tabular-nums transition-colors duration-300 ${open ? "text-accent" : "text-muted/80"}`}>
                         {entry.aside}

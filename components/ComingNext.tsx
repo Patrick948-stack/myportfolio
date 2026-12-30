@@ -303,7 +303,7 @@ export default function ComingNext({ content }: { content: ComingNextContent }) 
           motion.current.resting = false;
         }}
         onDragStart={(event) => event.preventDefault()}
-        className="wall-stage mt-6 touch-pan-y select-none py-6 side:mx-24"
+        className="wall-stage stand-up mt-6 touch-pan-y select-none py-6 side:mx-24"
       >
         <ul
           aria-label={t.comingNext.list}

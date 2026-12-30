@@ -138,7 +138,7 @@ export const en = {
 
   everest: {
     title: "Turn Everest around",
-    intro: "A 3D elevation map I made at Whitman’s Immersive Stories Lab. Drag to rotate it and scroll or pinch to zoom.",
+    intro: "A 3D elevation map I made at Whitman’s Immersive Stories Lab. Click or tap it, then drag to rotate and scroll or pinch to zoom.",
     loading: "Loading elevation data…",
     axis: "Elevation (m)",
   },

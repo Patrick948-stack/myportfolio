@@ -8,6 +8,7 @@ import DataVizShowcase from "@/components/DataVizShowcase";
 import Portfolio from "@/components/Portfolio";
 import ProjectOrbit from "@/components/ProjectOrbit";
 import Research from "@/components/Research";
+import Seam from "@/components/Seam";
 import Services from "@/components/Services";
 import SmokeText from "@/components/SmokeText";
 import TrackHero from "@/components/TrackHero";
@@ -62,7 +63,9 @@ export default async function TrackPage({ lang, params, searchParams }: TrackPro
     // The key gives each side fresh tabs and filters when you switch.
     <main key={track}>
       <TrackHero track={track} />
+      <Seam seed={1} />
       <About content={trackAbout} />
+      <Seam seed={2} />
       <Experience content={trackAbout} />
       <ProjectOrbit
         // Only projects with a screenshot; the rest are still in the list below.
@@ -73,10 +76,13 @@ export default async function TrackPage({ lang, params, searchParams }: TrackPro
         depthSrc="/images/portrait-depth.webp"
       />
       <Portfolio projects={projects} track={track} initialId={typeof project === "string" ? project : undefined} />
+      <Seam seed={3} />
       {track === "software" && <DataVizShowcase />}
       <Services content={{ items: forTrack(services.items, track) }} />
+      <Seam seed={4} />
       <Research track={track} />
       {track === "software" && <ComingNext content={comingNext} />}
+      <Seam seed={5} />
       <Contact content={contact} resumeHref={projectTracks[track].resume} />
       <SmokeText />
     </main>

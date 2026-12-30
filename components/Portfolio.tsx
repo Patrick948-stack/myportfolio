@@ -456,7 +456,7 @@ export default function Portfolio({ projects, track, initialId }: Props) {
       ) : (
         <>
           {/* On wide screens the ring stops short of the menu's numbers. */}
-          <div className="relative mt-2 side:mx-24">
+          <div className="stand-up relative mt-2 side:mx-24">
             <ArrowButton label={t.work.previous} disabled={!ring.loop && index === 0} onClick={() => step(-1)} className="left-1 md:left-[2%]">
               <FaArrowLeft aria-hidden />
             </ArrowButton>

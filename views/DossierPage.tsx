@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { FaArrowLeft, FaArrowRight } from "react-icons/fa6";
 import ProjectLinks from "@/components/ProjectLinks";
 import ProjectVideo from "@/components/ProjectVideo";
+import Reveal from "@/components/Reveal";
 import RobotTeam from "@/components/RobotTeam";
 import StationViewer from "@/components/StationViewer";
 import { forTrack, projectTracks, type PortfolioTrack } from "@/data/project-tracks";
@@ -156,17 +157,19 @@ export default async function DossierPage({ lang, ...props }: DossierProps & { l
         {Object.hasOwn(demos, project.id) && demos[project.id]}
 
         {story.map(({ title, paragraphs }, i) => (
-          <section key={title} className="mt-10 border-t border-white/10 pt-8 md:grid md:grid-cols-[14rem_1fr]">
-            <h2 className="text-2xl font-semibold text-white">
-              <span className="mr-3 tabular-nums text-[#ff004f]">0{i + 1}</span>
-              {title}
-            </h2>
-            <div className="space-y-4 text-lg leading-relaxed text-[#b5b5b5] max-md:mt-4">
-              {paragraphs.map((paragraph, at) => (
-                <p key={at}>{paragraph}</p>
-              ))}
-            </div>
-          </section>
+          <Reveal key={title}>
+            <section className="mt-10 border-t border-white/10 pt-8 md:grid md:grid-cols-[14rem_1fr]">
+              <h2 className="text-2xl font-semibold text-white">
+                <span className="mr-3 tabular-nums text-[#ff004f]">0{i + 1}</span>
+                {title}
+              </h2>
+              <div className="space-y-4 text-lg leading-relaxed text-[#b5b5b5] max-md:mt-4">
+                {paragraphs.map((paragraph, at) => (
+                  <p key={at}>{paragraph}</p>
+                ))}
+              </div>
+            </section>
+          </Reveal>
         ))}
 
         {project.gallery && project.gallery.length > 0 && (
@@ -175,17 +178,19 @@ export default async function DossierPage({ lang, ...props }: DossierProps & { l
             {/* The first is full width. The rest pair up, and one left over gets the whole row. */}
             <div className="mt-6 grid items-center gap-x-6 gap-y-10 sm:grid-cols-2">
               {project.gallery.map(({ src, alt, caption }, i, { length }) => (
-                <figure key={i} className={i === 0 || (i === length - 1 && length % 2 === 0) ? "sm:col-span-2" : ""}>
-                  {src.endsWith(".mp4") ? (
-                    <ProjectVideo src={src} label={alt} />
-                  ) : (
-                    <a href={src} target="_blank" rel="noopener noreferrer" data-cursor="link" className="block rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ff759f]">
-                      <WholeImage src={src} alt={alt} lazy />
-                      <span className="sr-only"> {t.dossier.fullSize}</span>
-                    </a>
-                  )}
-                  {caption?.trim() && <figcaption className="mt-3 text-center text-sm text-[#ababab]">{caption}</figcaption>}
-                </figure>
+                <Reveal key={i} delay={i > 0 && i % 2 === 0 ? 0.1 : 0} className={i === 0 || (i === length - 1 && length % 2 === 0) ? "sm:col-span-2" : ""}>
+                  <figure>
+                    {src.endsWith(".mp4") ? (
+                      <ProjectVideo src={src} label={alt} />
+                    ) : (
+                      <a href={src} target="_blank" rel="noopener noreferrer" data-cursor="link" className="block rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ff759f]">
+                        <WholeImage src={src} alt={alt} lazy />
+                        <span className="sr-only"> {t.dossier.fullSize}</span>
+                      </a>
+                    )}
+                    {caption?.trim() && <figcaption className="mt-3 text-center text-sm text-[#ababab]">{caption}</figcaption>}
+                  </figure>
+                </Reveal>
               ))}
             </div>
           </section>

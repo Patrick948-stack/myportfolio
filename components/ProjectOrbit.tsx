@@ -111,7 +111,7 @@ export default function ProjectOrbit({ projects, portraitSrc, depthSrc }: Props)
   return (
     <div className="relative">
       {/* Decorative: every project has a real link in the section below. */}
-      <div ref={stageRef} aria-hidden className="orbit-stage relative h-[65svh] overflow-hidden md:h-[85svh]">
+      <div ref={stageRef} aria-hidden className="orbit-stage fade-through relative h-[65svh] overflow-hidden md:h-[85svh]">
         {failed ? (
           <StillPortrait src={portraitSrc} />
         ) : (
