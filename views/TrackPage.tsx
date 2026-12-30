@@ -4,7 +4,6 @@ import About from "@/components/About";
 import Experience from "@/components/Experience";
 import ComingNext from "@/components/ComingNext";
 import Contact from "@/components/Contact";
-import DataVizShowcase from "@/components/DataVizShowcase";
 import Portfolio from "@/components/Portfolio";
 import ProjectOrbit from "@/components/ProjectOrbit";
 import Research from "@/components/Research";
@@ -77,7 +76,6 @@ export default async function TrackPage({ lang, params, searchParams }: TrackPro
       />
       <Portfolio projects={projects} track={track} initialId={typeof project === "string" ? project : undefined} />
       <Seam seed={3} />
-      {track === "software" && <DataVizShowcase />}
       <Services content={{ items: forTrack(services.items, track) }} />
       <Seam seed={4} />
       <Research track={track} />

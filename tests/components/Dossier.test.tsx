@@ -77,6 +77,17 @@ describe("dossier", () => {
     expect(screen.getByRole("button", { name: /Open the 3D model/ })).toBeInTheDocument();
   });
 
+  it("puts the Everest map on its own project page only", async () => {
+    vi.stubGlobal("fetch", vi.fn(() => new Promise(() => {}))); // the map keeps loading
+    store.items.push({ id: "mount-everest", title: "Everest", description: "Map.", href: "#" });
+    const { unmount } = await show("software", "mount-everest");
+    expect(screen.getByRole("heading", { name: "Turn Everest around" })).toBeInTheDocument();
+    unmount();
+    await show("software", "basic");
+    expect(screen.queryByRole("heading", { name: "Turn Everest around" })).toBeNull();
+    vi.unstubAllGlobals();
+  });
+
   it("links to neighbors on the same side only", async () => {
     await show("software", "basic");
     const links = within(screen.getByRole("navigation", { name: "More projects" })).getAllByRole("link");

@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FaArrowLeft, FaArrowRight } from "react-icons/fa6";
+import DataVizShowcase from "@/components/DataVizShowcase";
+import LandOnDemo from "@/components/LandOnDemo";
 import ProjectLinks from "@/components/ProjectLinks";
 import ProjectVideo from "@/components/ProjectVideo";
 import Reveal from "@/components/Reveal";
@@ -18,6 +20,7 @@ import { getLocalContent } from "@/lib/site-content";
 const demos: Record<string, ReactNode> = {
   "telescoping-pull-up-station": <StationViewer />,
   "multi-robot-exploration": <RobotTeam />,
+  "mount-everest": <DataVizShowcase />,
 };
 
 export interface DossierProps {
@@ -154,7 +157,12 @@ export default async function DossierPage({ lang, ...props }: DossierProps & { l
 
         <p className="mt-10 max-w-[60ch] text-xl leading-relaxed text-white sm:text-2xl sm:leading-relaxed">{project.description}</p>
 
-        {Object.hasOwn(demos, project.id) && demos[project.id]}
+        {Object.hasOwn(demos, project.id) && (
+          <>
+            {demos[project.id]}
+            <LandOnDemo />
+          </>
+        )}
 
         {story.map(({ title, paragraphs }, i) => (
           <Reveal key={title}>

@@ -93,17 +93,15 @@ export default function DataVizShowcase() {
   }, []);
 
   return (
-    <section id="visualization" className="px-[6%] py-16 md:px-[10%]">
-      <h2 data-smoke="form" className="text-4xl sm:text-6xl font-semibold text-white mb-3">
-        {t.title}
-      </h2>
+    <section id="visualization" className="mt-10 scroll-mt-8 border-t border-white/10 pt-8">
+      <h2 className="text-2xl font-semibold text-white">{t.title}</h2>
       <Reveal>
-        <p className="text-[#ababab] mb-8 max-w-2xl text-sm leading-relaxed">
+        <p className="mt-4 max-w-2xl leading-relaxed text-[#ababab]">
           {t.intro}
         </p>
       </Reveal>
-      <Reveal delay={0.1}>
-        <div className="relative w-full h-[450px] rounded-xl overflow-hidden bg-[#141414]">
+      <Reveal delay={0.1} className="mt-8">
+        <div className="relative h-[450px] w-full overflow-hidden rounded-2xl border border-white/10 bg-[#141414]">
           {!loaded && (
             <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 animate-pulse">
               <FaMountain className="text-5xl text-white/10" />

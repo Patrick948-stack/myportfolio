@@ -52,7 +52,7 @@ describe("on a French page", () => {
     const push = vi.fn();
     vi.mocked(useRouter).mockReturnValue({ push } as never);
     show("/fr/projects/software/quill", <CommandPalette />);
-    for (const label of ["Aller à l’accueil", "Aller au contact", "Lancer une équipe de robots", "Aller aux articles"]) {
+    for (const label of ["Aller à l’accueil", "Aller au contact", "Lancer une équipe de robots", "Explorer le mont Everest", "Aller aux articles"]) {
       fireEvent.click(screen.getByRole("button", { name: "Ouvrir le menu de commandes" }));
       fireEvent.click(screen.getByText(label));
     }
@@ -60,6 +60,7 @@ describe("on a French page", () => {
       "/fr",
       "/fr/projects/software#contact",
       "/fr/projects/mechanical/multi-robot-exploration#robots",
+      "/fr/projects/software/mount-everest#visualization",
       "/fr/blog",
     ]);
   });

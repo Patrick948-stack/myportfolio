@@ -82,7 +82,7 @@ export default function CommandPalette() {
       { id: "portfolio", ...words.list.portfolio, icon: FaImages, perform: () => goToSection("portfolio") },
       { id: "robots", ...words.list.robots, icon: FaRobot, perform: () => router.push(to("/projects/mechanical/multi-robot-exploration#robots")) },
       { id: "station", ...words.list.station, icon: FaCube, perform: () => router.push(to("/projects/mechanical/telescoping-pull-up-station#try-it")) },
-      { id: "viz", ...words.list.viz, icon: FaChartLine, perform: () => goToSection("visualization", "software") },
+      { id: "viz", ...words.list.viz, icon: FaChartLine, perform: () => router.push(to("/projects/software/mount-everest#visualization")) },
       { id: "research", ...words.list.research, icon: FaFlaskVial, perform: () => goToSection("research") },
       { id: "blog", ...words.list.blog, icon: FaBook, perform: () => router.push(to("/blog")) },
       { id: "contact", ...words.list.contact, icon: FaEnvelope, perform: () => goToSection("contact") },
